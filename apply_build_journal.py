@@ -28,7 +28,7 @@ section=require_one(r'<section\b[^>]*class="[^"]*\bcurrent-build-section\b[^"]*"
 block=section.group()
 if 'class="current-build-heading' not in block:
     old=require_one(r'<div\b[^>]*class="current-build-spacer"[^>]*>\s*</div>',block,'empty Current Build column',re.S)
-    left='''<div class="current-build-heading reveal"><span class="eyebrow">CURRENT PROJECT</span><h2 id="current-build-heading">My <em>two-wheel robot</em></h2></div>'''
+    left='''<div class="current-build-heading reveal"><span class="eyebrow">CURRENT PROJECT</span><h2 id="current-build-heading">From hardware<br/><em>to autonomy.</em></h2></div>'''
     block=block[:old.start()]+left+block[old.end():]
     block=block.replace('aria-labelledby="current-build-title"','aria-labelledby="current-build-heading"',1)
 button=require_one(r'<a\b[^>]*href="projects/physical-differential-drive-robot\.html"[^>]*>.*?</a>',block,'Current Build link',re.S)
@@ -49,16 +49,16 @@ if marker not in physical:
     if 'id="build-photos"' not in historical:
         historical=historical.replace('<h2>Photos from the actual build</h2>','<h2 id="build-photos">Photos from the actual build</h2>',1)
     journal='''
-<span class="eyebrow">HARDWARE BUILD</span>
+<span class="eyebrow">LIVING ENGINEERING PROJECT</span>
 <h2>Project overview</h2>
-<p>I’m building a two-wheel robot with an ESP32 and micro-ROS. My first milestone is to drive each wheel and read its encoder.</p>
+<p>A reusable mobile robot platform for learning how embedded control, ROS 2 autonomy and cloud integration fit together. The journal records the engineering work from the first hardware checks onward, including problems, design decisions, tests and evidence.</p>
 <div class="robot-current-status" id="current-status">
   <span class="paper-index">LATEST RECORDED STATUS · NOVEMBER 2026</span>
   <p><strong>Mechanical dry-fit.</strong> Chassis and wheel-clearance checks are underway. A standalone ESP32 micro-ROS publisher has communicated with ROS 2 through the serial agent. The rolling chassis and integrated drivetrain are not yet complete.</p>
   <p><strong>Next:</strong> Resolve the motor and caster mounting, then begin electrical bring-up.</p>
 </div>
 <h2 id="build-journal">Build journal</h2>
-
+<p>Newest entries appear first. Open any earlier entry to see the evidence and the state of the project at that point in time.</p>
 <div class="robot-journal-list">
 <!-- ROBOT JOURNAL ENTRIES: newest first -->
 <details class="robot-journal-entry" id="build-2026-11-dry-fit" open>
