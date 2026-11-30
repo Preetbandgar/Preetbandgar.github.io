@@ -5,6 +5,7 @@ No AI, no external libraries, no changes to earlier entries or the journal index
 from pathlib import Path
 from datetime import date
 from html import escape
+from build_seo import render, canonical
 import argparse,re,sys
 
 parser=argparse.ArgumentParser(description=__doc__)
@@ -45,9 +46,12 @@ entry=f'''<main id="main"><section class="interior-head"><div class="shell"><div
 <!-- Add original photos, logs or code links here. Example (replace file and description):
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/{day.isoformat()}/photo.webp"><img src="../assets/media/physical-robot/{day.isoformat()}/photo.webp" alt="Describe the actual evidence" loading="lazy" decoding="async"/></a><figcaption>Describe what the photograph verifies.</figcaption></figure>
 -->
-</article><aside class="detail-aside"><span class="eyebrow">BUILD JOURNAL</span><a class="evidence-link" href="physical-differential-drive-robot.html#build-journal">↗ All journal entries</a><a class="evidence-link" href="physical-differential-drive-robot.html#build-2026-11">↗ First build entry</a></aside></div></section></main>'''
-dest.write_text(head+entry+footer,encoding='utf-8')
+</article><aside class="detail-aside"><span class="eyebrow">BUILD JOURNAL</span><a class="evidence-link" href="physical-differential-drive-robot.html#build-journal">↗ All journal entries</a><a class="evidence-link" href="physical-differential-drive-robot.html#build-2026-11-dry-fit">↗ First build entry</a></aside></div></section></main>'''
+# Drafts are crawlable but excluded from indexing until their content is ready.
+head = re.sub(r'<meta\b[^>]*name=[\"\']robots[\"\'][^>]*>', '', head)
+head = head.replace('</head>', '<meta name="robots" content="noindex"/></head>')
+dest.write_text(render(head+entry+footer, canonical(dest)),encoding='utf-8')
 print('Created draft:',dest.relative_to(root))
 print('Fill the entry and add actual evidence. Then add this line to the index, newest first:')
 print(f'<li><time datetime="{day.isoformat()}">{display}</time><a href="{slug}.html">{name} ↗</a></li>')
-print('No earlier entries changed. Do not commit the draft before it is complete.')
+print('Before publishing: complete the content, remove the DRAFT comment and robots noindex tag, link the entry, and run python3 scripts/build_home.py.')

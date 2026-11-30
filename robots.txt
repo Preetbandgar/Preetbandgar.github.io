@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://preetbandgar.github.io/sitemap.xml

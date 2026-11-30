@@ -11,7 +11,8 @@ The site documents hands-on ROS 2 and robotics projects, research, technical ski
 - `certificates.html` and `cv.html` — training record and CV viewer
 - `assets/` — styles, JavaScript, photos, demo videos, project files and public PDF
 - `scripts/build_home.py` — regenerates the homepage
-- `build_preview.py` — generates a standalone phone-preview HTML file
+- `scripts/build_seo.py` — maintains canonical/social metadata, structured data and sitemap
+- `scripts/check_seo.py` — validates SEO, internal links and local resources
 
 ## Local preview
 
@@ -20,11 +21,7 @@ python3 scripts/build_home.py
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. To generate a standalone multi-page phone preview (requires Beautiful Soup):
-
-```bash
-python3 build_preview.py
-```
+Open `http://localhost:8000/`. The build uses Python 3’s standard library; no packages are required.
 
 ## Editing and deployment
 
@@ -35,3 +32,17 @@ The site is static HTML, CSS and JavaScript. Publishing changes requires a Git c
 ## Source attribution
 
 The TurtleBot3 simulation uses ROBOTIS and ROS 2/Nav2 components. The OpenTelemetry Demo and course-based applications are credited in their respective case studies. Project write-ups distinguish completed work from planned integration.
+
+## SEO maintenance
+
+Read [the SEO maintenance guide](docs/seo-maintenance.md) and [audit report](docs/seo-audit.md).
+
+After editing any public page, its title/description or homepage includes:
+
+```bash
+python3 scripts/build_home.py
+python3 scripts/check_seo.py
+python3 -m unittest discover -s tests -v
+```
+
+Commit the source and generated HTML, `sitemap.xml` and `robots.txt` together. GitHub Actions checks that generated files are current; it does not auto-commit or deploy a PR.
