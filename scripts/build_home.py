@@ -12,3 +12,7 @@ def insert(match):
 output = re.sub(r'<!-- INCLUDE ([\w.]+) -->', insert, source)
 (ROOT/'index.html').write_text(output, encoding='utf-8')
 print('Built index.html')
+
+# Keep all public-page metadata and sitemap current after every homepage build.
+from build_seo import build
+build()
