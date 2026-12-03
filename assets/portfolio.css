@@ -638,6 +638,9 @@ html[data-theme="dark"] .current-build-heading h2 em{color:#e7ad63}
   background: transparent !important;
   color: var(--text) !important;
   padding-inline: 3px !important;
+  margin-inline-start: clamp(12px, 2.4vw, 22px) !important;
+  min-height: 44px !important;
+  font-size: 0.9rem !important;
   line-height: 1.2;
   white-space: nowrap;
   text-decoration: underline !important;
