@@ -634,10 +634,19 @@ html[data-theme="dark"] .current-build-heading h2 em{color:#e7ad63}
 /* Secondary action on the featured Nav2 card. */
 #featured a.button[href="assets/videos/turtlebot3-test-07.mp4"] {
   border: 0 !important;
-  border-radius: 6px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  padding-inline: 3px !important;
   line-height: 1.2;
   white-space: nowrap;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  transform: none;
 }
-#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"]:hover {
-  filter: brightness(1.08);
+#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"] > span {
+  display: none;
+}
+#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"]::after {
+  content: "↗" / "";
 }
