@@ -630,3 +630,14 @@ html[data-theme="dark"] .current-build-heading h2 em{color:#e7ad63}
 }
 
 /* FINAL BUTTON SPACING END */
+
+/* Secondary action on the featured Nav2 card. */
+#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"] {
+  border: 0;
+  border-radius: 6px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"]:hover {
+  filter: brightness(1.08);
+}
