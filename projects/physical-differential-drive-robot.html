@@ -68,12 +68,32 @@ try { const saved = localStorage.getItem('pb-color-mode');
 <span class="eyebrow">LIVING ENGINEERING PROJECT</span>
 <h2>Project overview</h2>
 <p>A reusable mobile robot platform for learning how embedded control, ROS 2 autonomy and cloud integration fit together. The journal records the engineering work from the first hardware checks onward, including problems, design decisions, tests and evidence.</p>
-<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-05">5 DECEMBER 2026</time></span><p><strong>Power wiring started.</strong> The adapter-to-fuse connection and Buck A leads are in place. I checked both with the power disconnected. The rocker switch is still out of the circuit, and I haven’t measured the regulator outputs in this setup or run the motors.</p><p><strong>Next:</strong> Confirm the rocker’s DC rating, finish the power path and measure the regulator outputs before connecting the ESP32 or motor driver.</p></div>
+<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-06">6 DECEMBER 2026</time></span><p><strong>Motor-driver logic supply checked.</strong> I soldered the TB6612FNG headers and measured 3.26 V at its logic supply. Both buck converters have been checked without a load, and the emergency-stop leads are attached to the switch.</p><p><strong>Next:</strong> Verify the switch ratings and finish the motor power path before testing the motors and the emergency stop under power.</p></div>
 <h2 id="build-journal">Build journal</h2>
 <p>Newest entries appear first. Open any earlier entry to see the evidence and the state of the project at that point in time.</p>
 <div class="robot-journal-list">
 <!-- ROBOT JOURNAL ENTRIES: newest first -->
-<details class="robot-journal-entry" id="build-2026-12-05" open="">
+<details class="robot-journal-entry" id="build-2026-12-06" open="">
+<summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-06">5–6 DECEMBER 2026</time> · ENTRY 004</span><strong>E-stop wiring and motor-driver logic check</strong><span class="robot-journal-subtitle">Buck output readings and a 3.26 V check at the TB6612FNG</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
+<div class="robot-journal-content">
+<p class="robot-journal-note">The motors were not connected for these checks. <a href="#build-2026-12-06">Link to this entry ↗</a></p>
+<h2>Buck converters and E-stop</h2>
+<p>After soldering the four leads to Buck B, I checked both converters before connecting their loads. Buck A read <strong>5.02 V</strong>. Buck B read <strong>6.01 V</strong>, then <strong>6.02 V</strong> on a second check. I fitted two red 20 AWG leads to terminals 1 and 2 on the E-stop’s orange normally closed contact block. I haven’t tested the cut-off under power yet.</p>
+<h2>TB6612FNG header soldering and logic check</h2>
+<p>I used two 400-point solderless breadboards for my first breadboard setup. One held the driver headers straight while I soldered them. I used the boards to see how the rows connect and checked continuity on the ESP32 setup with a multimeter before applying power.</p>
+<p>With the ESP32 powered by USB, I connected its <code>3V3</code> to the driver’s <code>VCC</code> and joined their <code>GND</code> pins. The meter read <strong>3.26 V</strong> across the driver’s <code>VCC</code> and <code>GND</code>. That confirmed the logic voltage reached the driver. I did not connect <code>VM</code> or run a motor.</p>
+<h2>Build photos</h2>
+<div class="evidence-gallery">
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/buck-b-bench-reading.webp"><img alt="Buck B and a multimeter displaying 6.01 V on the workbench." decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/buck-b-bench-reading.webp" width="1200"/></a><figcaption>Buck B measured 6.01 V with no load connected.</figcaption></figure>
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/estop-nc-leads.webp"><img alt="Two red leads attached to terminals 1 and 2 on the orange emergency-stop contact block." decoding="async" height="1200" loading="lazy" src="../assets/media/physical-robot/estop-nc-leads.webp" width="900"/></a><figcaption>The two leads on the normally closed emergency-stop contact.</figcaption></figure>
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/tb6612fng-soldered-headers.webp"><img alt="Close-up of the soldered TB6612FNG header pins supported by a breadboard." decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/tb6612fng-soldered-headers.webp" width="1200"/></a><figcaption>The breadboard held the header pins in place while I soldered them.</figcaption></figure>
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/tb6612fng-logic-voltage.webp"><img alt="Multimeter reading 3.26 V beside the ESP32 and TB6612FNG breadboard setup." decoding="async" height="1200" loading="lazy" src="../assets/media/physical-robot/tb6612fng-logic-voltage.webp" width="900"/></a><figcaption>The meter read 3.26 V across the driver’s VCC and GND.</figcaption></figure>
+</div>
+<h2>Where I stopped</h2>
+<p>The rocker is still out of the circuit. I need to verify the DC switch ratings and finish the motor power wiring before testing motor response and the E-stop cut-off.</p>
+</div>
+</details>
+<details class="robot-journal-entry" id="build-2026-12-05">
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-05">29 NOVEMBER TO 5 DECEMBER 2026</time> · ENTRY 003</span><strong>Fuse wiring and first buck converter</strong><span class="robot-journal-subtitle">Power wiring and continuity checks before the first motor test</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
 <p class="robot-journal-note">All checks in this entry were done with the power disconnected. <a href="#build-2026-12-05">Link to this entry ↗</a></p>
