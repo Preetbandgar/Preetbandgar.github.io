@@ -79,7 +79,9 @@ try { const saved = localStorage.getItem('pb-color-mode');
 <section class="section research" id="research">
   <style>
 .research-card.research-case{position:relative}
-.research-case .research-open::after{content:"";position:absolute;inset:0;z-index:1}
+.research-case .research-card-hit{position:absolute;inset:0;z-index:1}
+.research-case .research-actions{margin-top:12px}
+.research-case .research-actions .button{z-index:2}
 .research-case:focus-within{outline:2px solid var(--amber);outline-offset:3px}
 </style>
   <div class="shell">
@@ -115,7 +117,8 @@ try { const saved = localStorage.getItem('pb-color-mode');
           <span class="tag">Optical flow</span>
         </div>
 
-        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/respiration-rate-monitoring.html" aria-label="Explore research: Vision-Based Real-Time Respiration Rate Monitoring">Explore research <span aria-hidden="true">↗</span></a></div>
+        <a class="research-card-hit" href="research/respiration-rate-monitoring.html" tabindex="-1" aria-hidden="true"></a>
+        <div class="research-actions"><a class="button button--amber" href="research/respiration-rate-monitoring.html" aria-label="Explore research: Vision-Based Real-Time Respiration Rate Monitoring">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <!-- University -->
         <p class="fineprint">
@@ -136,7 +139,8 @@ try { const saved = localStorage.getItem('pb-color-mode');
           A team design study for tower parking, covering the pallet lift, structural CAD and microcontroller-based control.
         </p>
 
-        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/automated-car-parking.html" aria-label="Explore research: Design and Development of Automated Car Parking System Using Microcontroller">Explore research <span aria-hidden="true">↗</span></a></div>
+        <a class="research-card-hit" href="research/automated-car-parking.html" tabindex="-1" aria-hidden="true"></a>
+        <div class="research-actions"><a class="button button--amber" href="research/automated-car-parking.html" aria-label="Explore research: Design and Development of Automated Car Parking System Using Microcontroller">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <p class="fineprint">IJSDR · 2020</p>
       </article>
