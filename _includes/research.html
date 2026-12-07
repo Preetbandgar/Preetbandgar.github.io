@@ -1,4 +1,9 @@
 <section class="section research" id="research">
+  <style>
+.research-card.research-case{position:relative}
+.research-case .research-open::after{content:"";position:absolute;inset:0;z-index:1}
+.research-case:focus-within{outline:2px solid var(--amber);outline-offset:3px}
+</style>
   <div class="shell">
 
     <div class="section-heading reveal">
@@ -16,13 +21,14 @@
     <div class="research-grid">
 
       <!-- MSc Dissertation -->
-      <article class="research-card reveal">
+      <article class="research-card research-case reveal">
         <span class="paper-index">01 / MSc dissertation</span>
 
         <h3>Vision-Based Real-Time Respiration Rate Monitoring</h3>
 
-        <p>I built a MATLAB prototype that estimates breathing rate from a laptop camera. Lucas–Kanade optical flow tracked vertical chest motion within a manually selected region. The code estimated breaths per minute from zero-crossings in the motion signal.</p>
-        <p>In six indoor recordings, estimates differed from manual breath counts by 1.7 breaths/min on average (absolute difference, calculated from Table 1). This was a small study, not a clinical validation.</p>
+        <p>
+          A laptop camera and MATLAB prototype estimated breathing rate from chest motion. Across six indoor recordings, the mean absolute difference from manual counts was 1.7 breaths per minute.
+        </p>
 
         <!-- Technologies -->
         <div class="research-tags">
@@ -31,26 +37,16 @@
           <span class="tag">Optical flow</span>
         </div>
 
-        <!-- Dissertation PDF -->
-        <div style="margin-top: 20px;">
-          <a
-            class="button button--amber"
-            href="https://drive.google.com/file/d/1QF5Bnb4oTtAHjp6g0yvYHznIvLlEVDSy/view"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read dissertation ↗
-          </a>
-        </div>
+        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/respiration-rate-monitoring.html" aria-label="Explore research: Vision-Based Real-Time Respiration Rate Monitoring">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <!-- University -->
         <p class="fineprint">
-          Sheffield Hallam University · Automation Control &amp; Robotics
+          Sheffield Hallam University · Automation Control and Robotics
         </p>
       </article>
 
       <!-- Published Paper -->
-      <article class="research-card reveal">
+      <article class="research-card research-case reveal">
         <span class="paper-index">02 / Co-authored paper · 2020</span>
 
         <h3>
@@ -58,20 +54,11 @@
           Using Microcontroller
         </h3>
 
-        <p>Co-authored a design study for tower parking. The team compared parking layouts and vehicle transfer methods, then selected a tower layout with a pallet lift. The paper documents the pallet and structure CAD, as well as the AT89C51 controller, IR sensing and drive components.</p>
-        <p>The paper describes hardware and software integration, but does not report measured throughput or full-scale load-test results.</p>
+        <p>
+          A team design study for tower parking, covering the pallet lift, structural CAD and microcontroller-based control.
+        </p>
 
-        <!-- Published Paper PDF -->
-        <div>
-          <a
-            class="button button--amber"
-            href="https://www.ijsdr.org/papers/IJSDR2012014.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read the published paper ↗
-          </a>
-        </div>
+        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/automated-car-parking.html" aria-label="Explore research: Design and Development of Automated Car Parking System Using Microcontroller">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <p class="fineprint">IJSDR · 2020</p>
       </article>
