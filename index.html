@@ -79,7 +79,9 @@ try { const saved = localStorage.getItem('pb-color-mode');
 <section class="section research" id="research">
   <style>
 .research-card.research-case{position:relative}
-.research-case .research-open::after{content:"";position:absolute;inset:0;z-index:1}
+.research-case .research-card-hit{position:absolute;inset:0;z-index:1}
+.research-case .research-actions{margin-top:12px}
+.research-case .research-actions .button{z-index:2}
 .research-case:focus-within{outline:2px solid var(--amber);outline-offset:3px}
 </style>
   <div class="shell">
@@ -115,7 +117,8 @@ try { const saved = localStorage.getItem('pb-color-mode');
           <span class="tag">Optical flow</span>
         </div>
 
-        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/respiration-rate-monitoring.html" aria-label="Explore research: Vision-Based Real-Time Respiration Rate Monitoring">Explore research <span aria-hidden="true">↗</span></a></div>
+        <a class="research-card-hit" href="research/respiration-rate-monitoring.html" tabindex="-1" aria-hidden="true"></a>
+        <div class="research-actions"><a class="button button--amber" href="research/respiration-rate-monitoring.html" aria-label="Explore research: Vision-Based Real-Time Respiration Rate Monitoring">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <!-- University -->
         <p class="fineprint">
@@ -136,7 +139,8 @@ try { const saved = localStorage.getItem('pb-color-mode');
           A team design study for tower parking, covering the pallet lift, structural CAD and microcontroller-based control.
         </p>
 
-        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/automated-car-parking.html" aria-label="Explore research: Design and Development of Automated Car Parking System Using Microcontroller">Explore research <span aria-hidden="true">↗</span></a></div>
+        <a class="research-card-hit" href="research/automated-car-parking.html" tabindex="-1" aria-hidden="true"></a>
+        <div class="research-actions"><a class="button button--amber" href="research/automated-car-parking.html" aria-label="Explore research: Design and Development of Automated Car Parking System Using Microcontroller">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <p class="fineprint">IJSDR · 2020</p>
       </article>
@@ -144,6 +148,7 @@ try { const saved = localStorage.getItem('pb-color-mode');
     </div>
   </div>
 </section>
+
 <section class="section education" id="education"><div class="shell education-layout"><div class="reveal"><span class="eyebrow">04 / BACKGROUND</span><h2>Engineering across<br/><em>software and systems.</em></h2></div><div class="education-content reveal"><div class="education-item"><span class="paper-index">POSTGRADUATE</span><h3>MSc Automation Control and Robotics</h3><p>Sheffield Hallam University, United Kingdom</p><a class="text-link education-link" href="https://www.shu.ac.uk/courses/Engineering/MSc-Robotics/Full-time/2027" rel="noopener" target="_blank">Now offered as MSc Robotics ↗</a></div><div class="education-item"><span class="paper-index">UNDERGRADUATE</span><h3>BE Mechanical Engineering</h3><p>Savitribai Phule Pune University, India</p></div><div class="education-item"><span class="paper-index">LEARNING RECORD</span><h3>ROS 2 coursework &amp; certificates</h3><p>ROS 2 courses covering Python development, robot modeling, simulation, SLAM and navigation.</p><a class="text-link education-link" href="certificates.html">View certificates ↗</a></div></div></div></section>
 
 </main>
