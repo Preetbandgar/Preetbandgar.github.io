@@ -1,4 +1,9 @@
 <section class="section research" id="research">
+  <style>
+.research-card.research-case{position:relative}
+.research-case .research-open::after{content:"";position:absolute;inset:0;z-index:1}
+.research-case:focus-within{outline:2px solid var(--amber);outline-offset:3px}
+</style>
   <div class="shell">
 
     <div class="section-heading reveal">
@@ -16,16 +21,13 @@
     <div class="research-grid">
 
       <!-- MSc Dissertation -->
-      <article class="research-card reveal">
+      <article class="research-card research-case reveal">
         <span class="paper-index">01 / MSc dissertation</span>
 
         <h3>Vision-Based Real-Time Respiration Rate Monitoring</h3>
 
         <p>
-          Developed a MATLAB-based method to estimate breathing rate
-          from chest movement captured by a laptop camera.
-          Used Lucas–Kanade optical flow and compared readings
-          with manually counted breaths from six participants.
+          A laptop camera and MATLAB prototype estimated breathing rate from chest motion. Across six indoor recordings, the mean absolute difference from manual counts was 1.7 breaths per minute.
         </p>
 
         <!-- Technologies -->
@@ -35,26 +37,16 @@
           <span class="tag">Optical flow</span>
         </div>
 
-        <!-- Dissertation PDF -->
-        <div style="margin-top: 20px;">
-          <a
-            class="button button--amber"
-            href="https://drive.google.com/file/d/1QF5Bnb4oTtAHjp6g0yvYHznIvLlEVDSy/view"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read dissertation ↗
-          </a>
-        </div>
+        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/respiration-rate-monitoring.html" aria-label="Explore research: Vision-Based Real-Time Respiration Rate Monitoring">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <!-- University -->
         <p class="fineprint">
-          Sheffield Hallam University · Automation Control &amp; Robotics
+          Sheffield Hallam University · Automation Control and Robotics
         </p>
       </article>
 
       <!-- Published Paper -->
-      <article class="research-card reveal">
+      <article class="research-card research-case reveal">
         <span class="paper-index">02 / Co-authored paper · 2020</span>
 
         <h3>
@@ -63,22 +55,10 @@
         </h3>
 
         <p>
-          Co-authored a paper describing a microcontroller-based
-          automated parking system, including its lifting mechanism,
-          structural design and vehicle storage controls.
+          A team design study for tower parking, covering the pallet lift, structural CAD and microcontroller-based control.
         </p>
 
-        <!-- Published Paper PDF -->
-        <div>
-          <a
-            class="button button--amber"
-            href="https://www.ijsdr.org/papers/IJSDR2012014.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read the published paper ↗
-          </a>
-        </div>
+        <div style="margin-top: 20px;"><a class="button button--amber research-open" href="research/automated-car-parking.html" aria-label="Explore research: Design and Development of Automated Car Parking System Using Microcontroller">Explore research <span aria-hidden="true">↗</span></a></div>
 
         <p class="fineprint">IJSDR · 2020</p>
       </article>
