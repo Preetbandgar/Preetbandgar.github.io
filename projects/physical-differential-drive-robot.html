@@ -68,11 +68,52 @@ try { const saved = localStorage.getItem('pb-color-mode');
 <span class="eyebrow">LIVING ENGINEERING PROJECT</span>
 <h2>Project overview</h2>
 <p>A reusable mobile robot platform for learning how embedded control, ROS 2 autonomy and cloud integration fit together. The journal records the engineering work from the first hardware checks onward, including problems, design decisions, tests and evidence.</p>
-<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-09">9 DECEMBER 2026</time></span><p><strong>Motor-driver standby signal checked.</strong> On USB power, I measured the TB6612FNG’s standby pin switching between 3.24–3.25 V and 0.00 V. I also checked whether a jumper could reach the driver on the lower deck. The motors were not powered.</p><p><strong>Next:</strong> Check clearance with the full jumper bundle and verify the battery power path before bench-testing one motor.</p></div>
+<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-10">10 DECEMBER 2026</time></span><p><strong>Motor A passed its bench test.</strong> With its wheel off the bench, it turned in both directions and stopped on command.</p><p><strong>Next:</strong> Finish the wiring, test Motor B and check encoder feedback before a floor test.</p></div>
 <h2 id="build-journal">Build journal</h2>
 <p>Newest entries appear first. Open any earlier entry to see the evidence and the state of the project at that point in time.</p>
 <div class="robot-journal-list">
 <!-- ROBOT JOURNAL ENTRIES: newest first -->
+<details class="robot-journal-entry" id="build-2026-12-10" open="">
+<summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-10">10 DECEMBER 2026</time> · ENTRY 007</span><strong>First powered test: Motor A</strong><span class="robot-journal-subtitle">Power-off wiring checks, then forward, reverse and stop on the bench</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
+<div class="robot-journal-content">
+<p class="robot-journal-note"><a href="#build-2026-12-10">Link to this entry ↗</a></p>
+<p>I tested one motor with its wheel off the bench so I could check direction and stopping before adding the second channel or encoder feedback.</p>
+<h2>Power-off checks</h2>
+<p>I replaced the original inline fuse holder with a Roots RBFH35 blade fuse holder, marked 35 A, and fitted a 5 A blade fuse. I also replaced the KCD1 rocker with an ON-OFF-ON switch.</p>
+<p>I kept the battery unplugged and checked continuity as I wired Buck B.</p>
+<ul>
+<li><strong>Ground return:</strong> I checked continuity from the female DC jack pigtail’s negative lead, through the ground terminal block, to Buck B’s input ground.</li>
+<li><strong>Fused positive path and main switch:</strong> I made sure the 5 A fuse was seated. The positive path through the holder and switch had continuity in the ON position I used and opened at OFF.</li>
+<li><strong>E-stop:</strong> The E-stop’s normally closed contact had continuity when released. Pressing the button opened the circuit.</li>
+</ul>
+<p>These checks were done without power. They didn’t verify the DC ratings or whether the E-stop could cut power under load.</p>
+<p>I used the existing mushroom E-stop only for the bench test. I’m still looking for a replacement to order and haven’t chosen one for the final assembly.</p>
+<h2>Temporary bench wiring</h2>
+<p>I used jumper wires for the connections at Buck B’s IN− and OUT− terminals and for Motor A’s leads. I taped the temporary joints where needed. I didn’t solder those connections or install them as part of the final harness.</p>
+<p>I connected one N20 motor to channel A of the TB6612FNG and kept its wheel off the bench. The green wheels were temporary because their hubs don’t fit the N20 shafts properly. I bought compatible wheels for the build but didn’t fit them for this test.</p>
+<h2>First powered motor test</h2>
+<p>I powered the ESP32 over USB and used Buck B, set to 6 V, to supply the motor driver. The sketch used a PWM setting of <code>140/255</code>, about 55% duty cycle.</p>
+<p>I sent reverse first, then forward and stop. I repeated the checks and saw Motor A turn both ways and stop on command. The Serial Monitor printed some garbled characters, but the later command messages were readable.</p>
+<figure class="detail-figure">
+<video aria-label="Motor A bench test: forward, reverse and stop" controls playsinline preload="none" loading="lazy" width="540" height="960" poster="../assets/media/physical-robot/007-motor-a-poster.webp" style="display:block;width:min(100%,360px);height:auto;margin-inline:auto">
+<source src="../assets/media/physical-robot/007-motor-a-bench-test.mp4" type="video/mp4"/>
+Your browser does not support embedded video. <a href="../assets/media/physical-robot/007-motor-a-bench-test.mp4">Open the MP4</a>.
+</video>
+<figcaption>Motor A bench test: forward, reverse and stop. Footage is played at 1.25× speed.</figcaption>
+</figure>
+<h2>Build photos</h2>
+<div class="evidence-gallery">
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/007-power-off-harness.webp"><img alt="Battery disconnected on the bench beside the multimeter and the labeled switch and fuse wiring" decoding="async" height="844" loading="lazy" src="../assets/media/physical-robot/007-power-off-harness.webp" width="1500"/></a><figcaption>The battery stayed disconnected while I checked continuity through the power wiring.</figcaption></figure>
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/007-motor-bench-layout.webp"><img alt="Acrylic chassis beside the ESP32, motor driver and buck converter on the test bench" decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/007-motor-bench-layout.webp" width="1600"/></a><figcaption>The chassis was supported for the bench test. The green wheels were temporary.</figcaption></figure>
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/007-driver-channel-a.webp"><img alt="Close-up of the TB6612FNG driver with the A01 and A02 output labels visible" decoding="async" height="1200" loading="lazy" src="../assets/media/physical-robot/007-driver-channel-a.webp" width="1600"/></a><figcaption>Motor A was connected to channel A of the TB6612FNG.</figcaption></figure>
+<figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/007-serial-commands.webp"><img alt="Arduino Serial Monitor showing forward, reverse and stop commands" decoding="async" height="776" loading="lazy" src="../assets/media/physical-robot/007-serial-commands.webp" width="1600"/></a><figcaption>The Serial Monitor recorded forward, reverse and stop commands.</figcaption></figure>
+</div>
+<h2>Where I stopped</h2>
+<p>This test covered Motor A only. I still need to finish the wiring, test Motor B and check encoder feedback before trying a drive on the floor.</p>
+<p>I ordered a new female DC jack adapter because I couldn’t verify the current rating of the generic pigtail I used on the bench. I plan to use the new adapter with 20 AWG wire for the battery connection. I still need to check polarity and the current ratings on both sides of the connection before using it in the final harness.</p>
+<p>I plan to add different-coloured LEDs to the breadboard to show what the robot is doing. I left them out of this test.</p>
+</div>
+</details>
 <details class="robot-journal-entry" id="build-2026-12-09" open="">
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-09">9 DECEMBER 2026</time> · ENTRY 006</span><strong>Motor driver bench checks and chassis cable routing</strong><span class="robot-journal-subtitle">ESP32 continuity checks, a USB-only STBY test and a single-jumper dry fit</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
