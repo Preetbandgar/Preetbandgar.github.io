@@ -64,6 +64,16 @@ try { const saved = localStorage.getItem('pb-color-mode');
 }
 </script>
 <!-- /SEO -->
+<style id="dedication-quote-style">
+.detail-main .project-dedication .dedication-quote{position:relative;margin:0;padding:12px clamp(22px,4.4vw,45px) 15px;min-width:0}
+.detail-main .project-dedication .dedication-quote+.dedication-quote{border-top:1px solid var(--outline);margin-top:9px;padding-top:19px}
+.detail-main .project-dedication .dedication-quote p{margin:0;font-family:Georgia,serif;font-size:clamp(1.04rem,2.2vw,1.24rem);line-height:1.6;color:inherit;text-align:justify;text-align-last:left;hyphens:auto;overflow-wrap:break-word}
+.detail-main .project-dedication .dedication-mark{position:absolute;color:#a36b22;font:clamp(2.65rem,6vw,4.2rem)/1 Georgia,serif;pointer-events:none}
+:root[data-theme="dark"] .detail-main .project-dedication .dedication-mark{color:var(--amber)}
+.detail-main .project-dedication .dedication-mark--open{top:-1px;left:0}
+.detail-main .project-dedication .dedication-mark--close{bottom:-.34em;right:0}
+.detail-main .project-dedication .dedication-quote+.dedication-quote .dedication-mark--open{top:6px}
+</style>
 </head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav aria-label="Main navigation" class="shell nav"><a class="brand" href="../index.html">Pritam<span class="brand-surname"> Bandgar<span class="brand-dot">.</span></span></a><div class="nav-links" id="main-nav"><a href="../index.html">Home</a><a href="../index.html#about">About</a><a aria-current="page" href="../projects/index.html">Projects</a><a href="../index.html#toolkit">Skills</a><a href="../index.html#research">Research</a><a href="../index.html#education">Education</a><a href="../index.html#site-message">Contact</a><a class="nav-cv" href="../assets/cv/Pritam_Bandgar_CV.pdf" rel="noopener" target="_blank">CV</a></div><div class="header-controls"><button aria-label="Switch to dark mode" aria-pressed="false" class="theme-toggle" title="Switch to dark mode" type="button"><span aria-hidden="true">☾</span></button><button aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" type="button"><span aria-hidden="true">☰</span></button></div></nav></header><main id="main"><section class="interior-head"><div class="shell"><div class="project-breadcrumb"><a href="index.html">← All projects</a>   /   Robotics</div><span class="eyebrow">Project Marie / WORK IN PROGRESS</span><h1>Anilo: The Differential-Drive Robot</h1><p class="repo-slug repo-slug--dark">ESP32 · ROS 2 Jazzy · micro-ROS · Autonomous mobile robotics · Cloud robotics (planned)</p></div></section><section class="detail"><div class="shell detail-layout"><article class="detail-main">
 <span class="eyebrow">LIVING ENGINEERING PROJECT</span>
 <h2>Project Marie</h2>
@@ -322,8 +332,8 @@ Planned cloud telemetry from Anilo</pre>
 </div>
 <section class="project-dedication" aria-labelledby="dedication-title">
 <h2 id="dedication-title">In their memory</h2>
-<p>Project Marie was named in loving memory of Marie.</p>
-<p>I named Anilo after my late father, Anil. He wanted me to pursue a master’s degree abroad. His support made that possible and helped me find my way into robotics.</p>
+<blockquote class="dedication-quote"><span class="dedication-mark dedication-mark--open" aria-hidden="true">“</span><p>I named Project Marie in loving memory of the late Sister Marie and her mother. Her mother’s guidance and kindness helped me get the project started.</p><span class="dedication-mark dedication-mark--close" aria-hidden="true">”</span></blockquote>
+<blockquote class="dedication-quote"><span class="dedication-mark dedication-mark--open" aria-hidden="true">“</span><p>I named the robot Anilo after my late father, Anil. He wanted me to keep studying. My family stood by me during a difficult time and helped me go to the UK for my master’s. That’s where I found my way into robotics.</p><span class="dedication-mark dedication-mark--close" aria-hidden="true">”</span></blockquote>
 </section>
 </article><aside class="detail-aside"><span class="eyebrow">BUILD EVIDENCE</span>
 <a class="evidence-link" href="#current-status">↗ Current status</a>
