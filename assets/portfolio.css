@@ -631,25 +631,218 @@ html[data-theme="dark"] .current-build-heading h2 em{color:#e7ad63}
 
 /* FINAL BUTTON SPACING END */
 
-/* Secondary action on the featured Nav2 card. */
-#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"] {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: var(--text) !important;
-  padding-inline: 3px !important;
-  margin-inline-start: clamp(12px, 2.4vw, 22px) !important;
-  min-height: 44px !important;
-  font-size: 0.9rem !important;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-decoration: underline !important;
-  text-underline-offset: 3px;
-  transform: none;
+.evidence-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.evidence-actions .button{margin:0}
+#motor-a-bench-video{scroll-margin-top:90px}
+
+/* Keep one primary action and quieter secondary actions on phones. */
+@media(max-width:600px){
+  .hero-actions{gap:10px 14px;margin-top:23px}
+  .hero-actions>.button--amber{flex:0 0 100%}
+  .hero-actions>.button:not(.button--amber){
+    width:auto;min-height:44px;max-width:100%;padding:4px 0!important;
+    background:transparent!important;border-color:transparent!important;
+    color:var(--amber)!important;box-shadow:none;text-decoration:underline;
+    text-underline-offset:4px;font-size:.82rem;gap:4px
+  }
+  .evidence-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+  .evidence-actions>.button{width:100%;min-height:44px;padding:7px 9px!important;justify-content:center;text-align:center}
+  .evidence-actions>.button--amber:first-child:nth-last-child(3){grid-column:1/-1}
+  .evidence-actions>.button:not(.button--amber){
+    background:transparent!important;color:inherit!important;
+    border:1px solid currentColor!important;box-shadow:none;font-size:.81rem
+  }
 }
-#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"] > span {
-  display: none;
+
+
+
+.nav2-actions{margin-top:14px}
+.nav2-secondary{position:relative;margin-top:4px}
+.nav2-secondary>a,.nav2-demo summary{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:.88rem;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.nav2-demo{display:block}
+.nav2-demo summary{cursor:pointer;list-style:none}
+.nav2-demo summary::-webkit-details-marker{display:none}
+.nav2-demo summary::after{content:"+";text-decoration:none;margin-left:6px}
+.nav2-demo[open] summary::after{content:"−"}
+.nav2-secondary>a{position:absolute;top:0;left:145px}
+.nav2-secondary :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.nav2-player{margin-top:6px}
+.nav2-demo[open] .nav2-player{animation:nav2-demo-in .18s ease-out}
+.nav2-player video{width:100%;height:auto;display:block;border-radius:12px;background:#121512}
+@keyframes nav2-demo-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.nav2-demo[open] .nav2-player{animation:none}}
+
+.hero-target-roles{max-width:49ch;margin:14px 0 0;color:#d9e0d6;font-size:.95rem;line-height:1.55}
+.nav2-secondary{--nav2-code-offset:166px}
+.nav2-secondary>a{left:var(--nav2-code-offset)}
+.nav2-secondary>a,.nav2-demo summary{gap:6px}
+.nav2-demo summary::after,.nav2-demo[open] summary::after{content:none}
+.nav2-demo .demo-arrow{display:inline-block}
+
+@media(max-width:600px){
+  .hero-actions{column-gap:16px;row-gap:9px}
+  .hero-actions>.button:not(.button--amber){gap:3px}
+  .hero-target-roles{font-size:.89rem}
 }
-#featured a.button[href="assets/videos/turtlebot3-test-07.mp4"]::after {
-  content: "↗" / "";
+
+/* Visually separate the role preference from the introduction. */
+.hero-target-roles{
+  margin-top:18px;padding-inline-start:12px;border-inline-start:2px solid var(--amber);
+  color:#c7d0c6;font-size:.86rem;line-height:1.5
+}
+.hero-actions>.button>span[aria-hidden="true"]{display:inline-block;transition:transform .16s ease-out}
+@media(hover:hover) and (pointer:fine){
+  .hero-actions>.button:hover>span[aria-hidden="true"]{transform:translate(2px,-2px)}
+}
+.hero-actions>.button:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.hero-actions>.button:active>span[aria-hidden="true"]{transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){
+  .hero-actions>.button>span[aria-hidden="true"]{transition:none;transform:none!important}
+}
+
+/* Only the main project action is a filled button, at every viewport size. */
+
+.hero-secondary-actions{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:0}
+.hero-secondary-actions>a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--amber);font-size:.88rem;font-weight:700;text-decoration:none}
+.hero-secondary-actions>a>span{display:inline-block;transition:transform .16s ease-out}
+.hero-secondary-actions>a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.hero-secondary-actions>a:active>span{transform:translate(2px,-2px)}
+@media(hover:hover) and (pointer:fine){
+  .hero-secondary-actions>a:hover>span{transform:translate(2px,-2px)}
+}
+@media(max-width:600px){
+  .hero-secondary-actions{column-gap:15px}
+  .hero-secondary-actions>a{font-size:.81rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-secondary-actions>a>span{transition:none;transform:none!important}
+}
+
+.evidence-actions>.bench-test-link,
+.evidence-actions>.bench-test-link:hover,
+.evidence-actions>.bench-test-link:active{
+  background:transparent!important;
+  color:var(--text)!important;
+  border:1px solid currentColor!important;
+  border-radius:999px!important;
+  box-shadow:none;
+}
+
+/* The same warm accent as the hero, darkened on light cards for readability. */
+.nav2-secondary>a,.nav2-demo summary,
+.nav2-secondary>a:hover,.nav2-demo summary:hover{
+  color:#76501b;text-decoration:none;
+}
+html[data-theme="dark"] .nav2-secondary>a,
+html[data-theme="dark"] .nav2-demo summary{color:var(--amber)}
+
+/* Keep case study, demo and code on one row; video opens below it. */
+.nav2-action-row{display:flex;flex-wrap:nowrap;align-items:center;gap:9px}
+.nav2-action-row>.button{
+  flex:0 0 auto;min-height:44px;justify-content:center;
+  padding:6px 12px!important;gap:5px;margin:0;white-space:nowrap;
+}
+.nav2-action-row>.nav2-outline,
+.nav2-action-row>.nav2-outline:hover,
+.nav2-action-row>.nav2-outline:active{
+  background:transparent!important;color:var(--text)!important;
+  border:1px solid currentColor!important;border-radius:999px!important;
+  box-shadow:none;text-decoration:none;
+}
+.nav2-player[hidden]{display:none}
+.nav2-player:not([hidden]){animation:nav2-demo-in .18s ease-out;margin-top:10px}
+@media(max-width:600px){
+ .nav2-action-row{gap:4px}
+ .nav2-action-row>.button{font-size:clamp(.65rem,2.9vw,.825rem)!important;padding:5px 5px!important;gap:3px!important}
+}
+@media(prefers-reduced-motion:reduce){.nav2-player:not([hidden]){animation:none}}
+@media(max-width:600px){
+ .nav2-action-row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.12fr) minmax(0,.86fr);align-items:stretch}
+ .nav2-action-row>.button{min-width:0;white-space:normal;text-align:center;font-size:clamp(.7rem,2.85vw,.825rem)!important}
+}
+.nav2-actions{container-type:inline-size}
+@container(max-width:450px){
+ .nav2-action-row{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.12fr) minmax(0,.86fr);align-items:stretch;gap:5px}
+ .nav2-action-row>.button{min-width:0;white-space:normal;text-align:center;font-size:clamp(.7rem,3.5cqw,.82rem)!important;padding:5px!important;gap:3px!important}
+}
+
+/* Show the dated bench photographs in their original proportions. */
+.entry-007-bench-photos img{aspect-ratio:auto;object-fit:contain;background:transparent;border-radius:6px;filter:none}
+
+#current-build-title > a, #current-build-title > a:hover, #current-build-title > a:focus-visible { text-decoration:none; }
+
+.site-message-form{max-width:680px;margin:36px auto;text-align:left}
+.site-message-form h3{margin:0 0 16px;color:#fffef8;font-size:1.25rem}
+.message-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.site-message-form label{display:block;margin-bottom:14px;color:#fffef8;font-weight:650}
+.site-message-form input,.site-message-form textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #777f74;border-radius:8px;color:#fffef8;background:#222823;font:inherit}
+.site-message-form textarea{resize:vertical}
+.site-message-form input:focus-visible,.site-message-form textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.contact .site-message-form .message-note{margin:10px 0 14px;font-size:.88rem;line-height:1.5}
+.site-message-form .message-note:empty{display:none}
+.site-message-form .button:disabled{opacity:.65;cursor:not-allowed}
+@media(max-width:600px){.message-fields{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* Match the rounded cards and warm accent used elsewhere on the portfolio. */
+.contact .site-message-form{
+  width:100%;padding:clamp(20px,3.5vw,34px);
+  border:1px solid rgba(231,173,99,.35);
+  border-radius:24px;
+  background:linear-gradient(140deg,rgba(231,173,99,.095),transparent 60%),rgba(255,254,248,.035);
+}
+.contact .site-message-form h3{margin:0 0 20px;font-size:clamp(1.45rem,3.2vw,2rem);line-height:1.2}
+.contact .site-message-form h3 em{color:var(--amber)}
+.contact .site-message-form label{font-size:.95rem}
+.contact .site-message-form #message-note{max-width:none;margin:0 0 20px}
+.contact .site-message-form input,.contact .site-message-form textarea{border-radius:12px;font-size:1rem}
+
+.contact .site-message-form{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.contact .site-message-form:focus-within{border-color:rgba(231,173,99,.64)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .contact .site-message-form:hover{transform:translateY(-3px);border-color:rgba(231,173,99,.55);box-shadow:0 12px 28px rgba(0,0,0,.19)}
+}
+@media (prefers-reduced-motion:reduce){.contact .site-message-form{transition:none}}
+.contact .site-message-form .message-fallback[hidden]{display:none}
+.contact .site-message-form .message-fallback a{color:var(--amber)}
+
+.archive-anilo-actions{display:flex;flex-wrap:wrap;gap:10px}
+.archive-anilo-actions>.button{width:auto;max-width:100%;white-space:nowrap;min-height:44px}
+@media(max-width:780px){.archive-anilo-actions>.button{font-size:clamp(.76rem,3.2vw,.9rem)}}
+.detail-main .project-dedication{margin-top:42px;padding-top:16px;border-top:1px solid var(--outline)}
+
+.detail-main .project-dedication{
+  margin-top:42px;padding:clamp(20px,4vw,32px);
+  border:1px solid var(--outline);border-left:3px solid var(--amber);
+  border-radius:18px;background:var(--surface,transparent);
+}
+.detail-main .project-dedication h2{margin-top:0}
+.detail-main .project-dedication p:last-child{margin-bottom:0}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .detail-main .project-dedication{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .detail-main .project-dedication:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+}
+@media(max-width:600px){
+  .hero .hero-typing{margin:10px 0 2px;min-height:2.05em}
+  .hero .hero-target-roles{margin-top:6px}
+  .hero .hero-status{margin-top:18px!important}
+}
+
+
+.hero-photo-location{margin:12px 0 0;text-align:right;font-size:.82rem;color:#bec7ba}
+@media(max-width:780px){.hero-photo-location{text-align:left;margin-top:10px}}
+
+.hero .hero-actions--pair{display:flex;flex-wrap:wrap;align-items:center}
+.hero .hero-actions--pair>.button{width:auto;max-width:100%;white-space:nowrap;min-height:44px}
+.hero .hero-actions--pair>.hero-build-action{animation:none}
+@media(max-width:600px){
+ .hero .hero-actions--pair{column-gap:clamp(6px,2.7vw,12px)}
+ .hero .hero-actions--pair>.button{font-size:clamp(.73rem,3.15vw,.9rem);padding-inline:clamp(8px,3.2vw,15px);gap:5px}
+}
+.nav2-action-row>a[aria-label="View on GitHub"]{white-space:nowrap}
+@media(max-width:600px){
+ .hero .hero-actions--pair>.button{width:auto!important;flex:0 0 auto!important}
+}
+@media(max-width:350px){
+ .hero .hero-actions--pair{column-gap:6px}
+ .hero .hero-actions--pair>.button{padding-inline:6px;gap:4px}
 }
