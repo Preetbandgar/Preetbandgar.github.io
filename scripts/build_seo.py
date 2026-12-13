@@ -88,13 +88,17 @@ def render(source, url):
     graph = [person, site, page]
     # Project content is described as a page, not a shipped product or completed robot.
     image = BASE + 'assets/images/portfolio-share-card.jpg' if url == BASE else IMAGE
+    image_alt = 'Pritam Bandgar — robotics software portfolio'
+    if url == BASE + 'projects/physical-differential-drive-robot.html':
+        image = BASE + 'assets/images/anilo-build-journal.jpg'
+        image_alt = 'Anilo differential-drive robot on the bench'
     fields = {'og:type': 'website', 'og:title': title, 'og:description': description,
               'og:url': url, 'og:site_name': SITE_NAME, 'og:locale': 'en_GB',
               'og:image': image, 'og:image:width': '1200', 'og:image:height': '630',
-              'og:image:alt': 'Pritam Bandgar — robotics software portfolio',
+              'og:image:alt': image_alt,
               'twitter:card': 'summary_large_image', 'twitter:title': title,
               'twitter:description': description, 'twitter:image': image,
-              'twitter:image:alt': 'Pritam Bandgar — robotics software portfolio'}
+              'twitter:image:alt': image_alt}
     lines = [START, f'<link rel="canonical" href="{escape(url, quote=True)}"/>']
     for key, value in fields.items():
         attr = 'property' if key.startswith('og:') else 'name'
