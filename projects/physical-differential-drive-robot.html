@@ -84,11 +84,62 @@ try { const saved = localStorage.getItem('pb-color-mode');
 <li><strong>Cloud Fleet Management &amp; Monitoring (planned):</strong> I’ll use Anilo to send telemetry over MQTT to AWS IoT Core and measure how long it takes to resume after a disconnect. Motor control and stopping will stay on the robot.</li>
 <li><strong>Production Cloud Robotics Platform (long-term):</strong> The next stage covers deployment, security and monitoring.</li>
 </ol>
-<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-10">10 DECEMBER 2026</time></span><p><strong>Motor A passed its bench test.</strong> With its wheel off the bench, it turned in both directions and stopped on command.</p><p><strong>Next:</strong> Finish the wiring, test Motor B and check encoder feedback before a floor test.</p></div>
+<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-15">15 DECEMBER 2026</time></span><p><strong>Both motors and encoders passed their bench checks.</strong> Both wheels turned and stopped on command, and each encoder counted in both directions.</p><p><strong>Next:</strong> Check the sensors and finish permanent wiring before a floor test.</p></div>
 <h2 id="build-journal">Build journal</h2>
 <p>Newest entries appear first. Open any earlier entry to see the evidence and the state of the project at that point in time.</p>
 <div class="robot-journal-list">
 <!-- ROBOT JOURNAL ENTRIES: newest first -->
+<details class="robot-journal-entry" id="build-2026-12-15">
+<summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-15">14–15 DECEMBER 2026</time> · ENTRY 008</span><strong>Motor B, both wheels and encoder feedback</strong><span class="robot-journal-subtitle">A direction fix and a loose encoder ground</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
+<div class="robot-journal-content">
+<p class="robot-journal-note"><a href="#build-2026-12-15">Link to this entry ↗</a></p>
+<h2>Getting both wheels to agree</h2>
+<ul class="engineering-points">
+<li>For Motor B, I kept the ESP32 on USB and fed 6 V from Buck B to the driver’s <code>VM</code>.</li>
+<li>Motor B’s white <code>M1</code> went to <code>BO1</code>; red <code>M2</code> went to <code>BO2</code>. The ground was shared.</li>
+<li><code>D32</code> drove <code>BIN1</code>, <code>D33</code> drove <code>BIN2</code>, and <code>D14</code> drove <code>PWMB</code>. <code>D23</code> controlled <code>STBY</code>.</li>
+<li>On its own, Motor B ran in both directions and stopped on the timer. PWM was 140/255; I didn’t measure RPM.</li>
+<li>With both motors connected, the first <code>F</code> command turned Motor B the wrong way.</li>
+<li>I swapped the <code>BIN1</code> and <code>BIN2</code> settings in the sketch. Motor A and the stop routine stayed unchanged.</li>
+<li>Both wheels then turned correctly on <code>F</code> and <code>B</code>. <code>S</code> stopped both.</li>
+<li>In a separate check, the Emergency Stop switch cut motor power.</li>
+<li>I tried a short run on the table and stopped before the leads pulled tight. No floor test yet.</li>
+</ul>
+<p><a href="../assets/media/physical-robot/008-before-direction-fix.mp4">Before the direction fix (MP4)</a></p>
+<figure class="detail-figure"><video aria-label="Both motors: forward, reverse and stop" controls playsinline preload="none" width="960" height="540" style="display:block;width:min(100%,540px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-both-motors-retest.mp4" type="video/mp4"></video><figcaption>Both-motor retest. The green wheels were temporary clearance wheels. <a href="../assets/media/physical-robot/008-both-motors-retest.mp4">Open MP4</a>.</figcaption></figure>
+<figure class="detail-figure"><video aria-label="Emergency Stop bench check" controls playsinline preload="none" width="540" height="960" style="display:block;width:min(100%,360px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-emergency-stop.mp4" type="video/mp4"></video><figcaption>The Emergency Stop switch cut motor power on the bench. <a href="../assets/media/physical-robot/008-emergency-stop.mp4">Open MP4</a>.</figcaption></figure>
+<h2>Why Motor B’s count stayed at zero</h2>
+<ul class="engineering-points">
+<li>I disconnected the motor battery and turned the wheels by hand.</li>
+<li>On separate meter checks, both encoders switched between near 0 V and about 3.2 V.</li>
+<li>On the ESP32, Motor B still read zero. Both inputs stayed high when I turned the wheel.</li>
+<li>A continuity check found the fault: Motor B’s blue ground connector had slipped apart under the tape.</li>
+<li>I reseated it. The count went up one way and down the other, with the same sketch.</li>
+</ul>
+<h2>Motor A’s count check</h2>
+<ul class="engineering-points">
+<li>I started with <code>D12</code> and <code>D13</code>, then moved to <code>D18</code> and <code>D19</code> before powering up.</li>
+<li>A HIGH signal on <code>D12</code> during reset can stop the ESP32 from booting.</li>
+<li>Motor A’s count rose to 3,613 and fell to −700 when I reversed the wheel by hand.</li>
+<li>The green wheels were for ground clearance and chassis stance. Their hubs didn’t fit the N20 shafts.</li>
+<li>When Motor A’s green wheel slipped, I put the original 34 mm wheel back on for the encoder video.</li>
+<li>On that repeat test, the count rose to 5,034 and fell to −710. I haven’t measured counts per revolution.</li>
+</ul>
+<figure class="detail-figure"><a href="../assets/media/physical-robot/008-encoder-bench-pinout.svg" class="media-zoom" data-lightbox="" aria-label="Enlarge image"><img src="../assets/media/physical-robot/008-encoder-bench-pinout.svg" alt="Separate Motor A and B encoder pin maps with signal, power and ground labels" width="560" height="366" loading="lazy" decoding="async"></a><figcaption>Bench pinout as tested; motor power was disconnected.</figcaption></figure>
+<div class="evidence-gallery">
+<figure class="detail-figure"><a href="../assets/media/physical-robot/008-motor-a-wheel.webp" class="media-zoom" data-lightbox="" aria-label="Enlarge image"><img src="../assets/media/physical-robot/008-motor-a-wheel.webp" alt="Original wheel fitted to Motor A" width="1168" height="1200" loading="lazy" decoding="async"></a><figcaption>Original 34 mm N20 wheel fitted temporarily for the encoder clip.</figcaption></figure>
+<figure class="detail-figure"><a href="../assets/media/physical-robot/008-motor-a-counts.webp" class="media-zoom" data-lightbox="" aria-label="Enlarge image"><img src="../assets/media/physical-robot/008-motor-a-counts.webp" alt="Motor A serial output falling through zero to −710" width="925" height="337" loading="lazy" decoding="async"></a><figcaption>Motor A counts on reversal. These are cumulative counts, not counts per revolution.</figcaption></figure>
+</div>
+<figure class="detail-figure"><video aria-label="Motor A encoder count test" controls playsinline preload="none" width="540" height="960" style="display:block;width:min(100%,360px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-motor-a-encoder.mp4" type="video/mp4"></video><figcaption>Motor A hand-turn test with the original 34 mm wheel. The motor battery was disconnected. <a href="../assets/media/physical-robot/008-motor-a-encoder.mp4">Open MP4</a>.</figcaption></figure>
+<figure class="detail-figure"><video aria-label="Motor B encoder count test" controls playsinline preload="none" width="540" height="960" style="display:block;width:min(100%,360px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-motor-b-encoder.mp4" type="video/mp4"></video><figcaption>Motor B hand-turn test with the temporary green wheel. Footage supplied at 3×. <a href="../assets/media/physical-robot/008-motor-b-encoder.mp4">Open MP4</a>.</figcaption></figure>
+<h2>Before final assembly</h2>
+<ul class="engineering-points">
+<li>Next time I’ll check continuity from the encoder connector to ESP32 ground before changing the sketch.</li>
+<li>I’ll replace the taped joints with insulated connections and secure the harness.</li>
+<li>Compatible wheels, the pan-tilt kit, sensor checks and permanent wiring were still pending.</li>
+</ul>
+</div>
+</details>
 <details class="robot-journal-entry" id="build-2026-12-10">
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-10">10 DECEMBER 2026</time> · ENTRY 007</span><strong>First powered test: Motor A</strong><span class="robot-journal-subtitle">Power-off wiring checks, then forward, reverse and stop on the bench</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
