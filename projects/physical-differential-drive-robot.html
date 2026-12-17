@@ -5,6 +5,8 @@ try { const saved = localStorage.getItem('pb-color-mode');
  document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 } catch (_) { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
 </script></meta><style id="dedication-quote-style">
+.detail-main .project-dedication .dedication-project-name{color:#89591c}
+:root[data-theme="dark"] .detail-main .project-dedication .dedication-project-name{color:var(--amber,#eab56e)}
 .detail-main .project-dedication .dedication-quote{position:relative;margin:0;padding:12px clamp(22px,4.4vw,45px) 15px;min-width:0}
 .detail-main .project-dedication .dedication-quote+.dedication-quote{border-top:1px solid var(--outline);margin-top:9px;padding-top:19px}
 .detail-main .project-dedication .dedication-quote p{margin:0;font-family:Georgia,serif;font-size:clamp(1.04rem,2.2vw,1.24rem);line-height:1.6;color:inherit;text-align:justify;text-align-last:left;hyphens:auto;overflow-wrap:break-word}
@@ -84,11 +86,65 @@ try { const saved = localStorage.getItem('pb-color-mode');
 <li><strong>Cloud Fleet Management &amp; Monitoring (planned):</strong> I’ll use Anilo to send telemetry over MQTT to AWS IoT Core and measure how long it takes to resume after a disconnect. Motor control and stopping will stay on the robot.</li>
 <li><strong>Production Cloud Robotics Platform (long-term):</strong> The next stage covers deployment, security and monitoring.</li>
 </ol>
-<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-15">15 DECEMBER 2026</time></span><p><strong>Both motors and encoders passed their bench checks.</strong> Both wheels turned and stopped on command, and each encoder counted in both directions.</p><p><strong>Next:</strong> Check the sensors and finish permanent wiring before a floor test.</p></div>
+<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-17">17 DECEMBER 2026</time></span><p><strong>The motors, encoders, three sensors and one servo have been checked on the bench.</strong> The combined sensor run logged one MPU read error and one invalid VL53 reading. The drive motors stayed disconnected during that run.</p><p><strong>Next:</strong> Dry-fit the components and route the wires before soldering.</p></div>
 <h2 id="build-journal">Build journal</h2>
 <p>Newest entries appear first. Open any earlier entry to see the evidence and the state of the project at that point in time.</p>
 <div class="robot-journal-list">
 <!-- ROBOT JOURNAL ENTRIES: newest first -->
+<details class="robot-journal-entry" id="build-2026-12-17-sensors-servo" open>
+<summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-17">16–17 DECEMBER 2026</time> · ENTRY 009</span><strong>Three sensors and an SG90 bench test</strong><span class="robot-journal-subtitle">Distance readings, an accelerometer check and a servo ground fix</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
+<div class="robot-journal-content">
+<p class="robot-journal-note">I used Arduino bench sketches to check the sensors and servo before mounting them on the chassis. <a href="#build-2026-12-17-sensors-servo">Link to this entry ↗</a></p>
+<h2>MPU-6050</h2>
+<ul class="engineering-points">
+<li>The first read stopped at an I²C error.</li>
+<li>I left the wires alone. The next 29 reads gave me raw X, Y and Z values.</li>
+<li>I tilted the board and watched the numbers change. I haven’t checked the gyro yet.</li>
+</ul>
+<figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-mpu-left-tilt.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-mpu-left-tilt.png" alt="MPU-6050 left tilt: raw acceleration in the Serial Plotter" loading="lazy" decoding="async"></a><figcaption>MPU-6050 left tilt: raw acceleration in the Serial Plotter.</figcaption></figure>
+<h2>VL53LDK</h2>
+<ul class="engineering-points">
+<li>The MPU and ultrasonic sensor were giving readings. The VL53 still said <code>not ready</code>.</li>
+<li>I checked its wiring and reset the ESP32. After that, it started giving distances.</li>
+<li>One of the 30 readings was invalid. I still don’t know why it didn’t start at first.</li>
+<li>Next time I’ll keep a flat target still and measure how far away it is.</li>
+</ul>
+<figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-vl53-bench-setup.jpg" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-vl53-bench-setup.jpg" alt="VL53LDK trial setup with ruler and paper target" loading="lazy" decoding="async"></a><figcaption>VL53LDK trial setup with ruler and paper target.</figcaption></figure>
+<figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-vl53-serial-crop.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-vl53-serial-crop.png" alt="VL53LDK standalone distance readings" loading="lazy" decoding="async"></a><figcaption>VL53LDK standalone distance readings.</figcaption></figure>
+<p>The <code>8190 mm</code> values in this standalone log were invalid readings, not measured distances.</p>
+<h2>HC-SR04</h2>
+<ul class="engineering-points">
+<li>All I got at first was <code>No echo</code>.</li>
+<li>I checked the 5 V supply and the echo divider before trying again.</li>
+<li>With a phone cover about 20 cm away, I mostly saw 20.4–21.2 cm. One hit 22.1 cm.</li>
+<li>I got all 30 combined readings, but I moved the target during that run.</li>
+</ul>
+<figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-hc-sr04-bench-setup.jpg" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-hc-sr04-bench-setup.jpg" alt="HC-SR04 bench setup with ruler and notebook target" loading="lazy" decoding="async"></a><figcaption>HC-SR04 bench setup with ruler and notebook target.</figcaption></figure>
+<figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-hc-sr04-serial-crop.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-hc-sr04-serial-crop.png" alt="HC-SR04 standalone serial readings" loading="lazy" decoding="async"></a><figcaption>HC-SR04 standalone serial readings.</figcaption></figure>
+<h2>SG90</h2>
+<ul class="engineering-points">
+<li>The sketch printed <code>Done</code>. The horn hadn’t moved.</li>
+<li>The jumper beeped on its own. I got no beep from ESP32 ground to Buck A ground.</li>
+<li>I redid the ground connection and swapped the signal jumper. Then the horn moved.</li>
+<li>I changed both before trying again, so I don’t know if the old jumper was bad too.</li>
+<li>The clip is from GPIO2. I tried GPIO4 separately and saw the horn return to centre.</li>
+</ul>
+<figure class="detail-figure"><video controls playsinline preload="metadata" width="360" height="640" style="max-width:100%;height:auto" aria-label="Standalone SG90 bench test on GPIO2"><source src="../assets/media/physical-robot/009-sg90-standalone.mp4" type="video/mp4"><a href="../assets/media/physical-robot/009-sg90-standalone.mp4">Open the SG90 video</a></video><figcaption>Standalone SG90 bench test on GPIO2, at the original speed.</figcaption></figure>
+<h2>Running the bench tests together</h2>
+<ul class="engineering-points">
+<li>I changed the batch from three readings to ten and ran it three times.</li>
+<li>I used <code>t</code> for the sensors and <code>s</code> for the servo. The drive motors stayed disconnected.</li>
+<li>Two lines in the servo log were garbled. I didn’t find out why.</li>
+</ul>
+<h2>Next</h2>
+<ul class="engineering-points">
+<li>I’ll check where everything fits on the chassis and route the wires before soldering.</li>
+</ul>
+<h2>Bench photos and video</h2>
+<figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-servo-ground-bench.jpg" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-servo-ground-bench.jpg" alt="Servo ground bench" loading="lazy" decoding="async"></a><figcaption>Servo ground bench.</figcaption></figure>
+<figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-combined-sensor-serial-crop.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-combined-sensor-serial-crop.png" alt="Combined sensor serial readings" loading="lazy" decoding="async"></a><figcaption>Combined sensor serial readings.</figcaption></figure>
+</div>
+</details>
 <details class="robot-journal-entry" id="build-2026-12-15">
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-15">14–15 DECEMBER 2026</time> · ENTRY 008</span><strong>Motor B, both wheels and encoder feedback</strong><span class="robot-journal-subtitle">A direction fix and a loose encoder ground</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
@@ -438,7 +494,7 @@ Planned cloud telemetry from Anilo</pre>
 </div>
 <section class="project-dedication" aria-labelledby="dedication-title">
 <h2 id="dedication-title">In their memory</h2>
-<blockquote class="dedication-quote"><span class="dedication-mark dedication-mark--open" aria-hidden="true">“</span><p>I named Project Marie in loving memory of the late Sister Marie and her mother, Ogeoleafa. Ogeoleafa’s guidance and kindness helped me get the project started.</p><span class="dedication-mark dedication-mark--close" aria-hidden="true">”</span></blockquote>
+<blockquote class="dedication-quote"><span class="dedication-mark dedication-mark--open" aria-hidden="true">“</span><p>I named <em class="dedication-project-name">Project Marie</em> in loving memory of ‘Sister Marie and Aunty Ogeoleafa’. Aunty’s gift helped me buy the components I plan to use to take Anilo to the next level with edge computing and cloud integration.</p><span class="dedication-mark dedication-mark--close" aria-hidden="true">”</span></blockquote>
 <blockquote class="dedication-quote"><span class="dedication-mark dedication-mark--open" aria-hidden="true">“</span><p>I named the robot Anilo after my late father, Anil. He wanted me to keep studying. My family stood by me during a difficult time and helped me go to the UK for my master’s. That’s where I found my way into robotics.</p><span class="dedication-mark dedication-mark--close" aria-hidden="true">”</span></blockquote>
 </section>
 </article><aside class="detail-aside"><span class="eyebrow">BUILD EVIDENCE</span>
@@ -458,3 +514,4 @@ Planned cloud telemetry from Anilo</pre>
   window.addEventListener('hashchange', showBenchVideo);
 })();
 </script></body></html>
+
