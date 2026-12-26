@@ -86,12 +86,156 @@ try { const saved = localStorage.getItem('pb-color-mode');
 <li><strong>Cloud Fleet Management &amp; Monitoring (planned):</strong> I’ll use Anilo to send telemetry over MQTT to AWS IoT Core and measure how long it takes to resume after a disconnect. Motor control and stopping will stay on the robot.</li>
 <li><strong>Production Cloud Robotics Platform (long-term):</strong> The next stage covers deployment, security and monitoring.</li>
 </ol>
-<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-17">17 DECEMBER 2026</time></span><p><strong>The motors, encoders, three sensors and one servo have been checked on the bench.</strong> The combined sensor run logged one MPU read error and one invalid VL53 reading. The drive motors stayed disconnected during that run.</p><p><strong>Next:</strong> Dry-fit the components and route the wires before soldering.</p></div>
+<div class="robot-current-status" id="current-status"><span class="paper-index">LATEST RECORDED STATUS · <time datetime="2026-12-27">27 DECEMBER 2026</time></span><p><strong>The parts have been dry-fitted on the chassis, and the rear sweep and pan-tilt have run.</strong> Pan still jerks and the E-stop is not mounted.</p><p><strong>Next:</strong> Sort out the E-stop, find Buck A a place, then cut, solder and insulate the wires.</p></div>
 <h2 id="build-journal">Build journal</h2>
 <p>Newest entries appear first. Open any earlier entry to see the evidence and the state of the project at that point in time.</p>
 <div class="robot-journal-list">
 <!-- ROBOT JOURNAL ENTRIES: newest first -->
-<details class="robot-journal-entry" id="build-2026-12-17-sensors-servo" open>
+<details class="robot-journal-entry" id="build-2026-12-27-dry-fit-sweep-pan-tilt" open>
+  <summary>
+    <span class="robot-journal-summary">
+      <span class="paper-index"><time datetime="2026-12-27">18–27 DECEMBER 2026</time> · ENTRY 010</span>
+      <strong>Dry fit, rear sweep and pan-tilt</strong>
+      <span class="robot-journal-subtitle">Trial positions, first power from Buck A and a front pan-tilt</span>
+    </span>
+    <span class="robot-journal-chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="robot-journal-content">
+    <p class="robot-journal-note">I put the parts on both decks before mounting them for good, ran the rear sweep, powered the ESP32 from Buck A and built the front pan-tilt. <a href="#build-2026-12-27-dry-fit-sweep-pan-tilt">Link to this entry ↗</a></p>
+    <h2>Finding room on the chassis</h2>
+    <ul class="engineering-points">
+      <li>A 50 mm stack had only four full-height supports, so I went back to six 40 mm stacks.</li>
+      <li>Both 44 mm wheels turned freely.</li>
+      <li>Motor B slid back. I had put its screw in from the nut recess side.</li>
+      <li>My M2 screw didn&#x27;t go through the ultrasonic sensor&#x27;s hole. Its bracket is taped to the rear servo horn for now.</li>
+    </ul>
+    <div class="evidence-gallery">
+      <figure class="detail-figure">
+        <video controls preload="metadata" playsinline poster="../assets/media/physical-robot/010-lower-deck-parts.jpg" src="../assets/media/physical-robot/010-lower-deck-parts.mp4" style="max-width:100%;height:auto"></video>
+        <figcaption>Lower deck, parts labelled</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-rear-servo-ultrasonic.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-rear-servo-ultrasonic.jpg" alt="Ultrasonic on the rear servo" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Ultrasonic on the rear servo</figcaption>
+      </figure>
+    </div>
+    <h2>Getting the rear sweep to read</h2>
+    <ul class="engineering-points">
+      <li>The combined sketch kept printing no_echo.</li>
+      <li>A sensor-only test with pulseIn worked without rewiring, so the sweep uses pulseIn.</li>
+      <li>I got 14.8 to 16.2 cm. I haven&#x27;t calibrated the angle or the range.</li>
+    </ul>
+    <div class="evidence-gallery">
+      <figure class="detail-figure">
+        <video controls preload="metadata" playsinline poster="../assets/media/physical-robot/010-rear-sweep.jpg" src="../assets/media/physical-robot/010-rear-sweep.mp4" style="max-width:100%;height:auto"></video>
+        <figcaption>Rear sweep</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-rear-sweep-serial.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-rear-sweep-serial.jpg" alt="Sweep sketch and serial readings" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Sweep sketch and serial readings</figcaption>
+      </figure>
+    </div>
+    <h2>First power from Buck A</h2>
+    <ul class="engineering-points">
+      <li>I soldered wires to the buck converters and checked continuity to the ESP32&#x27;s VIN and GND.</li>
+      <li>Buck A gave 5 V and the ESP32&#x27;s red LED came on. I didn&#x27;t run a sketch.</li>
+    </ul>
+    <h2>A pan-tilt that still jerks</h2>
+    <ul class="engineering-points">
+      <li>The first kit came without a base, so I used the base from a second pan-tilt.</li>
+      <li>The 4-arm horn wouldn&#x27;t sit flat. I filed it and glued it into the base.</li>
+      <li>The bracket rim split while fitting, and I glued that too.</li>
+      <li>On its first power-up the tilt head jumped down and hit the base. I switched off and refitted it.</li>
+      <li>Level is 1100 us, not 1500.</li>
+      <li>Both servos now move together. Pan still jerks and I don&#x27;t know why.</li>
+    </ul>
+    <div class="evidence-gallery">
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-pan-base-horn.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-pan-base-horn.jpg" alt="Horn in the pan base" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Horn in the pan base</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <video controls preload="metadata" playsinline poster="../assets/media/physical-robot/010-pan-tilt-30deg.jpg" src="../assets/media/physical-robot/010-pan-tilt-30deg.mp4" style="max-width:100%;height:auto"></video>
+        <figcaption>Both servos, 30° down</figcaption>
+      </figure>
+    </div>
+    <h2>Trying places for the fuse, switch and E-stop</h2>
+    <ul class="engineering-points">
+      <li>The fuse holder sits at the deck edge under the rear servo. The cap comes off with the upper deck on.</li>
+      <li>I put the KCD1 behind the pan-tilt. I may move it later.</li>
+      <li>The E-stop isn&#x27;t mounted. I tried a cardboard L and haven&#x27;t decided on a bracket.</li>
+    </ul>
+    <div class="evidence-gallery">
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-fuse-cap-open-front.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-fuse-cap-open-front.jpg" alt="Fuse cap open" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Fuse cap open</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-kcd1-glued-1.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-kcd1-glued-1.jpg" alt="KCD1 behind the pan-tilt" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>KCD1 behind the pan-tilt</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-estop-bracket-refit.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-estop-bracket-refit.jpg" alt="E-stop trial" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>E-stop trial</figcaption>
+      </figure>
+    </div>
+    <h2>Next</h2>
+    <ul class="engineering-points">
+      <li>I&#x27;ll sort out the E-stop, find Buck A a place, then cut, solder and insulate the wires.</li>
+      <li>The XT60 is ordered in place of the 2 A barrel connector. It isn&#x27;t fitted yet.</li>
+      <li>I plan to move the motor driver up to the perfboard with the ESP32.</li>
+      <li>I&#x27;ll tape the bare wire ends before I connect the battery.</li>
+    </ul>
+    <p>This is the last pan-tilt sketch I ran:</p>
+    <pre style="overflow-x:auto"><code>// Anilo: pan + tilt together, bench test. Pan signal = D2, Tilt signal = D4.
+// D2 is for this test only. If upload fails, unplug the D2 wire, upload, plug it back.
+const int PAN_PIN  = 2;
+const int TILT_PIN = 4;
+const int PAN_MID  = 1500;   // not checked yet
+const int TILT_MID = 1100;   // level, found by test
+const int DOWN_STEPS = 33;   // 11 = about 10 deg down, 33 = about 30 deg down
+const int UP_STEPS   = 11;   // 11 = about 10 deg up
+const int TIMES      = 15;   // how many sweeps
+
+void pulse(int pin, int us) {
+  digitalWrite(pin, HIGH);
+  delayMicroseconds(us);
+  digitalWrite(pin, LOW);
+}
+
+void frame(int k) {                 // k = how far from the middle
+  pulse(PAN_PIN,  PAN_MID  + constrain(k, -11, 11) * 15);
+  pulse(TILT_PIN, TILT_MID + k * 10);
+  delay(17);
+}
+
+void setup() {
+  pinMode(PAN_PIN, OUTPUT);
+  pinMode(TILT_PIN, OUTPUT);
+  for (int i = 0; i &lt; 150; i++) frame(0);   // hold middle, about 3 s
+  for (int n = 0; n &lt; TIMES; n++) {          // bigger number = head goes down
+    for (int k = 0;          k &lt;= DOWN_STEPS; k++) frame(k);
+    for (int k = DOWN_STEPS; k &gt;= -UP_STEPS;  k--) frame(k);
+    for (int k = -UP_STEPS;  k &lt;= 0;          k++) frame(k);
+  }
+}
+
+void loop() { frame(0); }</code></pre>
+  </div>
+</details>
+<details class="robot-journal-entry" id="build-2026-12-17-sensors-servo">
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-17">16–17 DECEMBER 2026</time> · ENTRY 009</span><strong>Three sensors and an SG90 bench test</strong><span class="robot-journal-subtitle">Distance readings, an accelerometer check and a servo ground fix</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
 <p class="robot-journal-note">I used Arduino bench sketches to check the sensors and servo before mounting them on the chassis. <a href="#build-2026-12-17-sensors-servo">Link to this entry ↗</a></p>
