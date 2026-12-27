@@ -96,38 +96,80 @@ try { const saved = localStorage.getItem('pb-color-mode');
     <span class="robot-journal-summary">
       <span class="paper-index"><time datetime="2026-12-27">18–27 DECEMBER 2026</time> · ENTRY 010</span>
       <strong>Dry fit, rear sweep and pan-tilt</strong>
-      <span class="robot-journal-subtitle">Trial positions, first power from Buck A and a front pan-tilt</span>
+      <span class="robot-journal-subtitle">Trying the position of every part on the chassis</span>
     </span>
     <span class="robot-journal-chevron" aria-hidden="true"></span>
   </summary>
   <div class="robot-journal-content">
-    <p class="robot-journal-note">I put the parts on both decks before mounting them for good, ran the rear sweep, powered the ESP32 from Buck A and built the front pan-tilt. <a href="#build-2026-12-27-dry-fit-sweep-pan-tilt">Link to this entry ↗</a></p>
-    <h2>Finding room on the chassis</h2>
+    <p class="robot-journal-note">Before soldering, I placed all the parts on both decks to see where they would fit. These are trial positions. <a href="#build-2026-12-27-dry-fit-sweep-pan-tilt">Link to this entry ↗</a></p>
+    <h2>Chassis and wheels</h2>
     <ul class="engineering-points">
-      <li>A 50 mm stack had only four full-height supports, so I went back to six 40 mm stacks.</li>
-      <li>Both 44 mm wheels turned freely.</li>
-      <li>Motor B slid back. I had put its screw in from the nut recess side.</li>
-      <li>My M2 screw didn&#x27;t go through the ultrasonic sensor&#x27;s hole. Its bracket is taped to the rear servo horn for now.</li>
+      <li>I have now fitted the black 44 mm N20 wheels. In <a href="#build-2026-11-28">Entry 002</a>, the 34 mm wheels left the motor side low, so I ordered these wheels. The green wheels in the earlier entries were only for checking the size.</li>
+      <li>Both wheels turned freely, and there is about 16 mm of space at the front, rear and sides.</li>
+      <li>The empty chassis was not stable. When I placed the battery near the caster, it became steady.</li>
+      <li>While I was pressing a wheel onto Motor B, the motor moved back because it was loose in its bracket.</li>
+      <li>The screw seat of that bracket got slightly cut. I still fitted it with some glue and adjustment, and I have ordered a spare bracket.</li>
+      <li>The caster side is the front for now because the pan-tilt is on that side. The cut-out for the rear servo is on the motor side. I ordered the parts from different shops and I don't have a drill to change the chassis, so I adjusted the positions around the existing holes.</li>
+      <li>If I remove the pan-tilt and the ultrasonic sensor after adding the LiDAR, I can make the wheel side the front.</li>
     </ul>
     <div class="evidence-gallery">
       <figure class="detail-figure">
         <video controls preload="metadata" playsinline poster="../assets/media/physical-robot/010-lower-deck-parts.jpg" src="../assets/media/physical-robot/010-lower-deck-parts.mp4" style="max-width:100%;height:auto"></video>
         <figcaption>Lower deck, parts labelled</figcaption>
       </figure>
+    </div>
+    <h2>MPU-6050, motor driver and wires</h2>
+    <ul class="engineering-points">
+      <li>The MPU-6050 is mounted on two 15 mm supports. Its wires go through the round hole, so I can unplug them from above.</li>
+      <li>I mounted it at the side because there was no other space and there is no hole between the two motors.</li>
+      <li>I may lower it with 6 mm or 12 mm nylon standoffs, so that the jumpers fit easily.</li>
+      <li>After the motor driver moves to the perfboard, I may move the MPU-6050 if there is a better place.</li>
+      <li>The jumpers on the MPU-6050 and the motor driver fit under the upper deck.</li>
+      <li>I passed three motor wires through one M3 hole.</li>
+      <li>For the breadboard test, I will fix the motor driver on the lower deck with tape. Later I will move it up to the perfboard with the ESP32. If the motor wires are too short after that, I will extend them.</li>
+    </ul>
+    <div class="evidence-gallery">
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-jumper-fit-driver.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-jumper-fit-driver.jpg" alt="Jumpers under the upper deck" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Jumpers under the upper deck</figcaption>
+      </figure>
+    </div>
+    <h2>Battery and buck converters</h2>
+    <ul class="engineering-points">
+      <li>I fixed the battery and the lever blocks with double-sided tape. Buck B is at the back.</li>
+      <li>At the start, Buck A was mounted on the lower deck. I removed it while fitting the lever blocks and moved Buck B to the back.</li>
+      <li>Buck A has its place on the lower deck, next to the rocker OUT+ and GND blocks, on 6 mm nylon standoffs. I will mount it after cutting its wires to length, so that they do not bend. The holes do not line up straight, so I can mount it at a slight angle, the same way as Buck B at the other end. The lever blocks also fit with this.</li>
+      <li>The GND block has 5 ports. I will most likely need an 8-port block, and I have ordered it.</li>
+      <li>After soldering wires to the buck converters, I checked the continuity to the VIN and GND pins of the ESP32.</li>
+      <li>Buck A gave the 5 V that I had set, and the red LED on the ESP32 turned on.</li>
+      <li>The battery is a 7.4 V, 2500 mAh pack with a built-in BMS. It is listed for 1C charging and 3C (7.5 A) continuous discharge.</li>
+      <li>The barrel connector is rated for only 2 A, so I have ordered an XT60 connector to replace it.</li>
+    </ul>
+    <div class="evidence-gallery">
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-early-bucks-a-b.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-early-bucks-a-b.jpg" alt="Both buck converters at the start" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Both buck converters at the start</figcaption>
+      </figure>
+    </div>
+    <h2>Rear servo and ultrasonic sensor</h2>
+    <ul class="engineering-points">
+      <li>I fixed the rear SG90 servo with two M2 screws.</li>
+      <li>The M2 screw did not go through the hole of the HC-SR04 sensor, so I taped its bracket to the servo horn for now.</li>
+      <li>The combined sketch kept showing <code>no_echo</code>. When I tested only the sensor with <code>pulseIn</code>, it worked with the same wiring, so I used <code>pulseIn</code> in the sweep sketch.</li>
+      <li>During the sweep, the ESP32 was powered by USB and the servo by Buck A.</li>
+      <li>The servo moved from about 50.4° to 129.6°, and the sensor gave readings between 14.8 cm and 16.2 cm.</li>
+    </ul>
+    <div class="evidence-gallery">
       <figure class="detail-figure">
         <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-rear-servo-ultrasonic.jpg" aria-label="Enlarge build evidence">
           <img src="../assets/media/physical-robot/010-rear-servo-ultrasonic.jpg" alt="Ultrasonic on the rear servo" loading="lazy" decoding="async"/>
         </a>
         <figcaption>Ultrasonic on the rear servo</figcaption>
       </figure>
-    </div>
-    <h2>Getting the rear sweep to read</h2>
-    <ul class="engineering-points">
-      <li>The combined sketch kept printing no_echo.</li>
-      <li>A sensor-only test with pulseIn worked without rewiring, so the sweep uses pulseIn.</li>
-      <li>I got 14.8 to 16.2 cm. I haven&#x27;t calibrated the angle or the range.</li>
-    </ul>
-    <div class="evidence-gallery">
       <figure class="detail-figure">
         <video controls preload="metadata" playsinline poster="../assets/media/physical-robot/010-rear-sweep.jpg" src="../assets/media/physical-robot/010-rear-sweep.mp4" style="max-width:100%;height:auto"></video>
         <figcaption>Rear sweep</figcaption>
@@ -139,64 +181,98 @@ try { const saved = localStorage.getItem('pb-color-mode');
         <figcaption>Sweep sketch and serial readings</figcaption>
       </figure>
     </div>
-    <h2>First power from Buck A</h2>
+    <h2>Pan-tilt</h2>
     <ul class="engineering-points">
-      <li>I soldered wires to the buck converters and checked continuity to the ESP32&#x27;s VIN and GND.</li>
-      <li>Buck A gave 5 V and the ESP32&#x27;s red LED came on. I didn&#x27;t run a sketch.</li>
-    </ul>
-    <h2>A pan-tilt that still jerks</h2>
-    <ul class="engineering-points">
-      <li>The first kit came without a base, so I used the base from a second pan-tilt.</li>
-      <li>The 4-arm horn wouldn&#x27;t sit flat. I filed it and glued it into the base.</li>
-      <li>The bracket rim split while fitting, and I glued that too.</li>
-      <li>On its first power-up the tilt head jumped down and hit the base. I switched off and refitted it.</li>
-      <li>Level is 1100 us, not 1500.</li>
-      <li>Both servos now move together. Pan still jerks and I don&#x27;t know why.</li>
+      <li>The first pan-tilt kit came without a base, so I used the base from a second kit. The pan-tilt is at the front of the upper deck.</li>
+      <li>The four-arm horn was not fitting properly in the base. I filed it and fixed it with hot glue.</li>
+      <li>Then I tightened the four screws a little at a time, because when I fully tightened one screw, the other side of the horn lifted up.</li>
+      <li>I cut the single-arm horn so that it could fit into the tilt bracket. It is held with a little glue and one screw.</li>
+      <li>The bracket rim split while I was fitting it. It still fitted well, so I glued it and used it. I also have a spare pan-tilt set without a base, and I can use its part if needed.</li>
+      <li>When I powered it for the first time, the tilt head suddenly moved down and hit the base. I refitted the horn.</li>
+      <li>At 1500 us the head was still about 25° down. It became level at 1100 us.</li>
+      <li>With very small steps the pan servo was shaking, so I used bigger steps.</li>
+      <li>Both servos moved together on Buck A without hitting anything. The pan signal was on D2 for this test and the tilt signal was on D4.</li>
+      <li>The pan movement is still a little jerky. I will trim the extra glue and test it again.</li>
     </ul>
     <div class="evidence-gallery">
       <figure class="detail-figure">
-        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-pan-base-horn.jpg" aria-label="Enlarge build evidence">
-          <img src="../assets/media/physical-robot/010-pan-base-horn.jpg" alt="Horn in the pan base" loading="lazy" decoding="async"/>
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-pan-base-long-horn.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-pan-base-long-horn.jpg" alt="A long horn did not fit the base" loading="lazy" decoding="async"/>
         </a>
-        <figcaption>Horn in the pan base</figcaption>
+        <figcaption>A long horn did not fit the base</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-pan-base-filed-horn.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-pan-base-filed-horn.jpg" alt="Horn filed and fitted in the base" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Horn filed and fitted in the base</figcaption>
+      </figure>
+      <figure class="detail-figure">
+        <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-pan-base-glued.jpg" aria-label="Enlarge build evidence">
+          <img src="../assets/media/physical-robot/010-pan-base-glued.jpg" alt="Horn fixed with hot glue" loading="lazy" decoding="async"/>
+        </a>
+        <figcaption>Horn fixed with hot glue</figcaption>
       </figure>
       <figure class="detail-figure">
         <video controls preload="metadata" playsinline poster="../assets/media/physical-robot/010-pan-tilt-30deg.jpg" src="../assets/media/physical-robot/010-pan-tilt-30deg.mp4" style="max-width:100%;height:auto"></video>
         <figcaption>Both servos, 30° down</figcaption>
       </figure>
     </div>
-    <h2>Trying places for the fuse, switch and E-stop</h2>
+    <h2>Fuse holder</h2>
     <ul class="engineering-points">
-      <li>The fuse holder sits at the deck edge under the rear servo. The cap comes off with the upper deck on.</li>
-      <li>I put the KCD1 behind the pan-tilt. I may move it later.</li>
-      <li>The E-stop isn&#x27;t mounted. I tried a cardboard L and haven&#x27;t decided on a bracket.</li>
+      <li>For now, the fuse holder is at the edge of the deck, under the rear servo.</li>
+      <li>I can pull out the fuse cap even when the upper deck is fitted.</li>
     </ul>
     <div class="evidence-gallery">
       <figure class="detail-figure">
         <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-fuse-cap-open-front.jpg" aria-label="Enlarge build evidence">
-          <img src="../assets/media/physical-robot/010-fuse-cap-open-front.jpg" alt="Fuse cap open" loading="lazy" decoding="async"/>
+          <img src="../assets/media/physical-robot/010-fuse-cap-open-front.jpg" alt="Fuse cap open, upper deck on" loading="lazy" decoding="async"/>
         </a>
-        <figcaption>Fuse cap open</figcaption>
+        <figcaption>Fuse cap open, upper deck on</figcaption>
       </figure>
+    </div>
+    <h2>KCD1 switch</h2>
+    <ul class="engineering-points">
+      <li>In Entry 007, I used a steel ON-OFF-ON rocker switch from an automobile shop because I did not know the DC rating of the KCD1. I have now checked that the KCD1 works with DC, so I used it.</li>
+      <li>It is plastic, light and easy to glue, and it fits behind the pan-tilt. I fixed it in the round hole with a little hot glue. I may change its position later.</li>
+      <li>The switch is easy to press and the pan-tilt does not touch it. My hand can still reach the switch between the second and third decks.</li>
+    </ul>
+    <div class="evidence-gallery">
       <figure class="detail-figure">
         <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-kcd1-glued-1.jpg" aria-label="Enlarge build evidence">
           <img src="../assets/media/physical-robot/010-kcd1-glued-1.jpg" alt="KCD1 behind the pan-tilt" loading="lazy" decoding="async"/>
         </a>
         <figcaption>KCD1 behind the pan-tilt</figcaption>
       </figure>
+    </div>
+    <h2>E-stop</h2>
+    <ul class="engineering-points">
+      <li>I made an L-shaped bracket from cardboard to try the E-stop.</li>
+      <li>In the first try, the flat part was on the button side. I turned it around so that the flat part was under the contact block.</li>
+      <li>The E-stop is not mounted yet. I will either order a bracket or make one.</li>
+    </ul>
+    <div class="evidence-gallery">
       <figure class="detail-figure">
         <a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/010-estop-bracket-refit.jpg" aria-label="Enlarge build evidence">
-          <img src="../assets/media/physical-robot/010-estop-bracket-refit.jpg" alt="E-stop trial" loading="lazy" decoding="async"/>
+          <img src="../assets/media/physical-robot/010-estop-bracket-refit.jpg" alt="E-stop in the cardboard L" loading="lazy" decoding="async"/>
         </a>
-        <figcaption>E-stop trial</figcaption>
+        <figcaption>E-stop in the cardboard L</figcaption>
       </figure>
     </div>
+    <h2>Third deck</h2>
+    <ul class="engineering-points">
+      <li>The Raspberry Pi 5 will be on the third deck.</li>
+      <li>I am thinking of 87 mm, but the height is not fixed. It is very high mainly because of the pan-tilt, and I don't want the robot to wobble later.</li>
+      <li>If I remove the pan-tilt and keep only the LiDAR, with or without the ultrasonic sensor, the height could be about 40 to 50 mm.</li>
+      <li>If I still need the VL53 sensor, I can mount it on a single servo.</li>
+    </ul>
     <h2>Next</h2>
     <ul class="engineering-points">
-      <li>I&#x27;ll sort out the E-stop, find Buck A a place, then cut, solder and insulate the wires.</li>
-      <li>The XT60 is ordered in place of the 2 A barrel connector. It isn&#x27;t fitted yet.</li>
-      <li>I plan to move the motor driver up to the perfboard with the ESP32.</li>
-      <li>I&#x27;ll tape the bare wire ends before I connect the battery.</li>
+      <li>Finish the lower deck first, so that later changes are only on the second and third decks.</li>
+      <li>Find a place for the E-stop, glue the parts, then cut, solder and insulate the wires.</li>
+      <li>Put the breadboard on the second deck, bring the wires down and test.</li>
+      <li>Check the deck screws and the screw ends below the deck.</li>
+      <li>Cover the bare wire ends with tape before connecting the battery.</li>
     </ul>
     <p>This is the last pan-tilt sketch I ran:</p>
     <pre style="overflow-x:auto"><code>// Anilo: pan + tilt together, bench test. Pan signal = D2, Tilt signal = D4.
