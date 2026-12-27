@@ -318,88 +318,90 @@ void loop() { frame(0); }</code></pre>
 <h2>MPU-6050</h2>
 <ul class="engineering-points">
 <li>The first read stopped at an I²C error.</li>
-<li>I left the wires alone. The next 29 reads gave me raw X, Y and Z values.</li>
-<li>I tilted the board and watched the numbers change. I haven’t checked the gyro yet.</li>
+<li>I did not change the wires, and the next 29 reads gave raw X, Y and Z values.</li>
+<li>I tilted the board and watched the numbers change.</li>
 </ul>
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-mpu-left-tilt.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-mpu-left-tilt.png" alt="MPU-6050 left tilt: raw acceleration in the Serial Plotter" loading="lazy" decoding="async"></a><figcaption>MPU-6050 left tilt: raw acceleration in the Serial Plotter.</figcaption></figure>
 <h2>VL53LDK</h2>
 <ul class="engineering-points">
-<li>The MPU and ultrasonic sensor were giving readings. The VL53 still said <code>not ready</code>.</li>
+<li>The MPU-6050 and the ultrasonic sensor were giving readings, but the VL53 still showed <code>not ready</code>.</li>
 <li>I checked its wiring and reset the ESP32. After that, it started giving distances.</li>
-<li>One of the 30 readings was invalid. I still don’t know why it didn’t start at first.</li>
-<li>Next time I’ll keep a flat target still and measure how far away it is.</li>
+<li>29 of the 30 readings were valid.</li>
+
 </ul>
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-vl53-bench-setup.jpg" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-vl53-bench-setup.jpg" alt="VL53LDK trial setup with ruler and paper target" loading="lazy" decoding="async"></a><figcaption>VL53LDK trial setup with ruler and paper target.</figcaption></figure>
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-vl53-serial-crop.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-vl53-serial-crop.png" alt="VL53LDK standalone distance readings" loading="lazy" decoding="async"></a><figcaption>VL53LDK standalone distance readings.</figcaption></figure>
 <p>The <code>8190 mm</code> values in this standalone log were invalid readings, not measured distances.</p>
 <h2>HC-SR04</h2>
 <ul class="engineering-points">
-<li>All I got at first was <code>No echo</code>.</li>
-<li>I checked the 5 V supply and the echo divider before trying again.</li>
-<li>With a phone cover about 20 cm away, I mostly saw 20.4–21.2 cm. One hit 22.1 cm.</li>
-<li>I got all 30 combined readings, but I moved the target during that run.</li>
+<li>At first, the sensor only showed <code>No echo</code>.</li>
+<li>I checked the 5 V supply and the echo divider, and tried again.</li>
+<li>With a phone cover about 20 cm away, most readings were 20.4–21.2 cm. One reading was 22.1 cm.</li>
+<li>I got all 30 combined readings. I moved the target during that run.</li>
 </ul>
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-hc-sr04-bench-setup.jpg" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-hc-sr04-bench-setup.jpg" alt="HC-SR04 bench setup with ruler and notebook target" loading="lazy" decoding="async"></a><figcaption>HC-SR04 bench setup with ruler and notebook target.</figcaption></figure>
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-hc-sr04-serial-crop.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-hc-sr04-serial-crop.png" alt="HC-SR04 standalone serial readings" loading="lazy" decoding="async"></a><figcaption>HC-SR04 standalone serial readings.</figcaption></figure>
 <h2>SG90</h2>
 <ul class="engineering-points">
-<li>The sketch printed <code>Done</code>. The horn hadn’t moved.</li>
-<li>The jumper beeped on its own. I got no beep from ESP32 ground to Buck A ground.</li>
-<li>I redid the ground connection and swapped the signal jumper. Then the horn moved.</li>
-<li>I changed both before trying again, so I don’t know if the old jumper was bad too.</li>
-<li>The clip is from GPIO2. I tried GPIO4 separately and saw the horn return to centre.</li>
+<li>The sketch printed <code>Done</code>, but the horn did not move.</li>
+<li>The jumper beeped on its own in the continuity test. There was no beep from ESP32 ground to Buck A ground.</li>
+<li>I redid the ground connection and changed the signal jumper. Then the horn moved.</li>
+
+<li>The video is from GPIO2. I also tried GPIO4, and the horn returned to the centre.</li>
 </ul>
 <figure class="detail-figure"><video controls playsinline preload="metadata" width="360" height="640" style="max-width:100%;height:auto" aria-label="Standalone SG90 bench test on GPIO2"><source src="../assets/media/physical-robot/009-sg90-standalone.mp4" type="video/mp4"><a href="../assets/media/physical-robot/009-sg90-standalone.mp4">Open the SG90 video</a></video><figcaption>Standalone SG90 bench test on GPIO2, at the original speed.</figcaption></figure>
 <h2>Running the bench tests together</h2>
 <ul class="engineering-points">
 <li>I changed the batch from three readings to ten and ran it three times.</li>
 <li>I used <code>t</code> for the sensors and <code>s</code> for the servo. The drive motors stayed disconnected.</li>
-<li>Two lines in the servo log were garbled. I didn’t find out why.</li>
+
 </ul>
-<h2>Next</h2>
-<ul class="engineering-points">
-<li>I’ll check where everything fits on the chassis and route the wires before soldering.</li>
-</ul>
-<h2>Bench photos and video</h2>
+<h2>Build photos</h2>
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-servo-ground-bench.jpg" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-servo-ground-bench.jpg" alt="Servo ground bench" loading="lazy" decoding="async"></a><figcaption>Servo ground bench.</figcaption></figure>
 <figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/009-combined-sensor-serial-crop.png" aria-label="Enlarge image"><img src="../assets/media/physical-robot/009-combined-sensor-serial-crop.png" alt="Combined sensor serial readings" loading="lazy" decoding="async"></a><figcaption>Combined sensor serial readings.</figcaption></figure>
+<h2>Next</h2>
+<ul class="engineering-points">
+<li>I will check where everything fits on the chassis and route the wires before soldering.</li>
+<li>I will keep a flat target still and measure the VL53 distance.</li>
+<li>I will check the gyro of the MPU-6050.</li>
+</ul>
 </div>
 </details>
 <details class="robot-journal-entry" id="build-2026-12-15">
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-15">14–15 DECEMBER 2026</time> · ENTRY 008</span><strong>Motor B, both wheels and encoder feedback</strong><span class="robot-journal-subtitle">A direction fix and a loose encoder ground</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
 <p class="robot-journal-note"><a href="#build-2026-12-15">Link to this entry ↗</a></p>
-<h2>Getting both wheels to agree</h2>
+<h2>Both motors</h2>
 <ul class="engineering-points">
-<li>For Motor B, I kept the ESP32 on USB and fed 6 V from Buck B to the driver’s <code>VM</code>.</li>
-<li>Motor B’s white <code>M1</code> went to <code>BO1</code>; red <code>M2</code> went to <code>BO2</code>. The ground was shared.</li>
-<li><code>D32</code> drove <code>BIN1</code>, <code>D33</code> drove <code>BIN2</code>, and <code>D14</code> drove <code>PWMB</code>. <code>D23</code> controlled <code>STBY</code>.</li>
-<li>On its own, Motor B ran in both directions and stopped on the timer. PWM was 140/255; I didn’t measure RPM.</li>
-<li>With both motors connected, the first <code>F</code> command turned Motor B the wrong way.</li>
-<li>I swapped the <code>BIN1</code> and <code>BIN2</code> settings in the sketch. Motor A and the stop routine stayed unchanged.</li>
-<li>Both wheels then turned correctly on <code>F</code> and <code>B</code>. <code>S</code> stopped both.</li>
-<li>In a separate check, the Emergency Stop switch cut motor power.</li>
-<li>I tried a short run on the table and stopped before the leads pulled tight. No floor test yet.</li>
+<li>For Motor B, I powered the ESP32 from USB and gave 6 V from Buck B to the driver’s <code>VM</code>.</li>
+<li>I connected Motor B’s white <code>M1</code> wire to <code>BO1</code> and the red <code>M2</code> wire to <code>BO2</code>. The ground was shared.</li>
+<li><code>D32</code> drove <code>BIN1</code>, <code>D33</code> drove <code>BIN2</code> and <code>D14</code> drove <code>PWMB</code>. <code>D23</code> controlled <code>STBY</code>.</li>
+<li>Motor B alone ran in both directions and stopped on the timer. The PWM was 140/255.</li>
+<li>When both motors were connected, the first <code>F</code> command turned Motor B the wrong way.</li>
+<li>I swapped the <code>BIN1</code> and <code>BIN2</code> settings in the sketch. I did not change Motor A or the stop routine.</li>
+<li>After that, both wheels turned correctly on <code>F</code> and <code>B</code>, and <code>S</code> stopped both.</li>
+<li>I also checked the Emergency Stop switch, and it cut the motor power.</li>
+<li>I tried a short run on the table and stopped before the wires pulled tight.</li>
 </ul>
 <p><a href="../assets/media/physical-robot/008-before-direction-fix.mp4">Before the direction fix (MP4)</a></p>
 <figure class="detail-figure"><video aria-label="Both motors: forward, reverse and stop" controls playsinline preload="none" width="960" height="540" style="display:block;width:min(100%,540px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-both-motors-retest.mp4" type="video/mp4"></video><figcaption>Both-motor retest. The green wheels were temporary clearance wheels. <a href="../assets/media/physical-robot/008-both-motors-retest.mp4">Open MP4</a>.</figcaption></figure>
 <figure class="detail-figure"><video aria-label="Emergency Stop bench check" controls playsinline preload="none" width="540" height="960" style="display:block;width:min(100%,360px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-emergency-stop.mp4" type="video/mp4"></video><figcaption>The Emergency Stop switch cut motor power on the bench. <a href="../assets/media/physical-robot/008-emergency-stop.mp4">Open MP4</a>.</figcaption></figure>
-<h2>Why Motor B’s count stayed at zero</h2>
+<h2>Motor B encoder</h2>
 <ul class="engineering-points">
 <li>I disconnected the motor battery and turned the wheels by hand.</li>
-<li>On separate meter checks, both encoders switched between near 0 V and about 3.2 V.</li>
+<li>I checked both encoders with the meter. They switched between near 0 V and about 3.2 V.</li>
 <li>On the ESP32, Motor B still read zero. Both inputs stayed high when I turned the wheel.</li>
-<li>A continuity check found the fault: Motor B’s blue ground connector had slipped apart under the tape.</li>
-<li>I reseated it. The count went up one way and down the other, with the same sketch.</li>
+<li>With a continuity check, I found that Motor B’s blue ground connector had slipped apart under the tape.</li>
+<li>I fitted it again. With the same sketch, the count went up one way and down the other way.</li>
 </ul>
-<h2>Motor A’s count check</h2>
+<h2>Motor A encoder</h2>
 <ul class="engineering-points">
-<li>I started with <code>D12</code> and <code>D13</code>, then moved to <code>D18</code> and <code>D19</code> before powering up.</li>
+<li>I started with <code>D12</code> and <code>D13</code>, and moved to <code>D18</code> and <code>D19</code> before powering up.</li>
 <li>A HIGH signal on <code>D12</code> during reset can stop the ESP32 from booting.</li>
-<li>Motor A’s count rose to 3,613 and fell to −700 when I reversed the wheel by hand.</li>
-<li>The green wheels were for ground clearance and chassis stance. Their hubs didn’t fit the N20 shafts.</li>
-<li>When Motor A’s green wheel slipped, I put the original 34 mm wheel back on for the encoder video.</li>
-<li>On that repeat test, the count rose to 5,034 and fell to −710. I haven’t measured counts per revolution.</li>
+<li>When I turned the wheel by hand, Motor A’s count went up to 3,613. When I reversed it, the count went down to −700.</li>
+<li>I used the green wheels for ground clearance and chassis height. Their hubs did not fit the N20 shafts.</li>
+<li>Motor A’s green wheel slipped, so I put the original 34 mm wheel back on for the encoder video.</li>
+<li>In that test, the count went up to 5,034 and down to −710.</li>
 </ul>
 <figure class="detail-figure"><a href="../assets/media/physical-robot/008-encoder-bench-pinout.svg" class="media-zoom" data-lightbox="" aria-label="Enlarge image"><img src="../assets/media/physical-robot/008-encoder-bench-pinout.svg" alt="Separate Motor A and B encoder pin maps with signal, power and ground labels" width="560" height="366" loading="lazy" decoding="async"></a><figcaption>Bench pinout as tested; motor power was disconnected.</figcaption></figure>
 <div class="evidence-gallery">
@@ -408,11 +410,12 @@ void loop() { frame(0); }</code></pre>
 </div>
 <figure class="detail-figure"><video aria-label="Motor A encoder count test" controls playsinline preload="none" width="540" height="960" style="display:block;width:min(100%,360px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-motor-a-encoder.mp4" type="video/mp4"></video><figcaption>Motor A hand-turn test with the original 34 mm wheel. The motor battery was disconnected. <a href="../assets/media/physical-robot/008-motor-a-encoder.mp4">Open MP4</a>.</figcaption></figure>
 <figure class="detail-figure"><video aria-label="Motor B encoder count test" controls playsinline preload="none" width="540" height="960" style="display:block;width:min(100%,360px);height:auto;margin-inline:auto"><source src="../assets/media/physical-robot/008-motor-b-encoder.mp4" type="video/mp4"></video><figcaption>Motor B hand-turn test with the temporary green wheel. Footage supplied at 3×. <a href="../assets/media/physical-robot/008-motor-b-encoder.mp4">Open MP4</a>.</figcaption></figure>
-<h2>Before final assembly</h2>
+<h2>Next</h2>
 <ul class="engineering-points">
-<li>Next time I’ll check continuity from the encoder connector to ESP32 ground before changing the sketch.</li>
-<li>I’ll replace the taped joints with insulated connections and secure the harness.</li>
-<li>Compatible wheels, the pan-tilt kit, sensor checks and permanent wiring were still pending.</li>
+<li>I will check continuity from the encoder connector to the ESP32 ground before changing the sketch.</li>
+<li>I will replace the taped joints with insulated connections and secure the wires.</li>
+<li>I will fit compatible wheels and the pan-tilt kit, check the sensors and do the permanent wiring.</li>
+<li>I will do a floor test, and measure RPM and encoder counts per revolution.</li>
 </ul>
 </div>
 </details>
@@ -420,30 +423,30 @@ void loop() { frame(0); }</code></pre>
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-10">10 DECEMBER 2026</time> · ENTRY 007</span><strong>First powered test: Motor A</strong><span class="robot-journal-subtitle">Power-off wiring checks, then forward, reverse and stop on the bench</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
 <p class="robot-journal-note"><a href="#build-2026-12-10">Link to this entry ↗</a></p>
-<ul class="engineering-points"><li>I lifted Motor A’s wheel off the bench to check direction and stopping.</li><li>Motor B and encoder feedback were still ahead.</li></ul>
+<ul class="engineering-points"><li>I lifted Motor A’s wheel off the bench to check the direction and stopping.</li></ul>
 <h2>Power-off checks</h2>
 <ul class="engineering-points">
-<li>I replaced the holder with a Roots RBFH35 blade holder marked 35 A, fitted a <strong>5 A fuse</strong> and replaced the KCD1 with an ON-OFF-ON switch.</li>
-<li>With the battery unplugged, I checked the ground return and the fused positive path.</li>
-<li>The fuse was missing on the first check; after I seated it, the positive path had continuity in the ON position I used and opened at OFF.</li>
+<li>I replaced the fuse holder with a Roots RBFH35 blade holder marked 35 A and fitted a <strong>5 A fuse</strong>. I also replaced the KCD1 with an ON-OFF-ON switch.</li>
+<li>With the battery unplugged, I checked the ground return and the positive path through the fuse.</li>
+<li>On the first check, the fuse was not in. After I fitted it, the positive path had continuity in the ON position I used and was open at OFF.</li>
 <li>With the battery disconnected, I pressed the E-stop and checked that the contact opened.</li>
 </ul>
 <h2>Temporary bench wiring</h2>
 <ul class="engineering-points">
-<li>I used temporary jumpers at Buck B’s <code>IN−</code> and <code>OUT−</code> and at Motor A’s leads.</li>
-<li>I taped those joints where needed and didn’t solder them.</li>
+<li>I used temporary jumpers at Buck B’s <code>IN−</code> and <code>OUT−</code> and at Motor A’s wires.</li>
+<li>I taped those joints where needed. I did not solder them.</li>
 <li>I used channel A of the TB6612FNG with one N20 motor.</li>
-<li>The green wheels were only for the bench; their hubs don’t fit the N20 shafts properly.</li>
-<li>I bought compatible wheels but hadn’t fitted them.</li>
+<li>The green wheels were only for the bench test. Their hubs do not fit the N20 shafts properly.</li>
+<li>I bought compatible wheels to fit later.</li>
 </ul>
 <h2>First powered motor test</h2>
 <ul class="engineering-points">
-<li>The ESP32 ran on laptop USB.</li>
-<li>Buck B was set to <strong>6 V</strong> for the driver’s motor supply.</li>
-<li>The sketch commanded <code>140/255</code> PWM, about 55% duty cycle; I didn’t measure RPM.</li>
-<li>I sent reverse, forward and stop, then repeated the checks.</li>
-<li>I saw the motor turn both ways and stop.</li>
-<li>Some serial text was garbled, but the later command messages were readable.</li>
+<li>I ran the ESP32 from laptop USB.</li>
+<li>I set Buck B to <strong>6 V</strong> for the motor supply of the driver.</li>
+<li>The sketch used <code>140/255</code> PWM, about 55% duty cycle.</li>
+<li>I sent reverse, forward and stop, and then repeated the checks.</li>
+<li>The motor turned both ways and stopped.</li>
+<li>Some serial text was garbled, but I could read the later command messages.</li>
 </ul>
 
 <figure class="detail-figure">
@@ -459,11 +462,11 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <figure class="detail-figure"><a href="../assets/media/physical-robot/007-motor-a-bench-circuit.svg" class="media-zoom" data-lightbox="" aria-label="Enlarge diagram"><img src="../assets/media/physical-robot/007-motor-a-bench-circuit.svg" alt="Diagram of the USB logic and buck-powered motor paths" width="900" height="400" loading="lazy" decoding="async"></a><figcaption>As tested: USB powered the ESP32; Buck B supplied the motor driver.</figcaption></figure>
 <ul class="engineering-points">
 <li><strong>Channel A:</strong> GPIO25 → AIN1, GPIO26 → AIN2 and GPIO27 → PWMA. GPIO23 → STBY.</li>
-<li><strong>Channel B:</strong> GPIO32 → BIN1, GPIO33 → BIN2 and GPIO14 → PWMB were assigned in the sketch. No Motor B test was run.</li>
+<li><strong>Channel B:</strong> GPIO32 → BIN1, GPIO33 → BIN2 and GPIO14 → PWMB were set in the sketch for Motor B.</li>
 </ul>
 <figure class="detail-figure"><a href="../assets/media/physical-robot/007-pre-sensor-power-plan.svg" class="media-zoom" data-lightbox="" aria-label="Enlarge diagram"><img src="../assets/media/physical-robot/007-pre-sensor-power-plan.svg" alt="Proposed split into ESP32 and motor power branches" width="900" height="400" loading="lazy" decoding="async"></a><figcaption>Proposed layout, not yet tested: Buck A for ESP32 logic, Buck B for the motor branch.</figcaption></figure>
 <figure class="detail-figure"><a href="../assets/media/physical-robot/007-bring-up-flow.svg" class="media-zoom" data-lightbox="" aria-label="Enlarge diagram"><img src="../assets/media/physical-robot/007-bring-up-flow.svg" alt="Test order from unpowered checks to one motor and planned follow-up" width="900" height="482" loading="lazy" decoding="async"></a><figcaption>Checks leading up to the Motor A bench test.</figcaption></figure>
-<h2>Bench photos</h2>
+<h2>Build photos</h2>
 <div class="evidence-gallery entry-007-bench-photos">
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/007-power-off-harness.webp"><img alt="Battery disconnected on the bench beside the multimeter and the labeled switch and fuse wiring" decoding="async" height="844" loading="lazy" src="../assets/media/physical-robot/007-power-off-harness.webp" width="1500"/></a><figcaption>The battery stayed disconnected while I checked continuity through the power wiring.</figcaption></figure>
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/007-motor-bench-layout.webp"><img alt="Acrylic chassis beside the ESP32, motor driver and buck converter on the test bench" decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/007-motor-bench-layout.webp" width="1600"/></a><figcaption>The chassis was supported for the bench test. The green wheels were temporary.</figcaption></figure>
@@ -471,14 +474,14 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 </div>
 <h2>Serial Monitor capture</h2>
 <figure class="detail-figure"><a aria-label="Enlarge Serial Monitor screenshot" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/007-serial-commands-crop.webp"><img alt="Arduino Serial Monitor showing forward, reverse and stop commands" decoding="async" height="679" loading="lazy" src="../assets/media/physical-robot/007-serial-commands-crop.webp" width="800"/></a><figcaption>The Serial Monitor recorded forward, reverse and stop commands.</figcaption></figure>
-<h2>Where I stopped</h2>
+<h2>Next</h2>
 <ul class="engineering-points">
-<li>Motor B, encoder feedback and floor driving were still ahead.</li>
-<li>I ordered a female DC jack adapter for <strong>20 AWG</strong> wire because I couldn’t verify the generic pigtail’s rating.</li>
-<li>Robu confirmed the battery’s barrel connector is rated for 2 A continuous.</li>
-<li>I plan to replace it with an XT60 connector.</li>
-<li>I haven’t fitted or tested it yet.</li>
-<li>Different-coloured breadboard LEDs are planned as status indicators. I didn’t install them for this test.</li>
+<li>I will test Motor B and the encoder feedback, and then floor driving.</li>
+<li>I ordered a female DC jack adapter for <strong>20 AWG</strong> wire, because the generic pigtail did not show a rating I could rely on.</li>
+<li>Robu confirmed that the battery’s barrel connector is rated for 2 A continuous.</li>
+<li>I will replace it with an XT60 connector.</li>
+
+<li>I plan to add breadboard LEDs of different colours as status lights.</li>
 </ul>
 </div>
 </details>
@@ -488,20 +491,20 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <p class="robot-journal-note">The battery and motors stayed disconnected. <a href="#build-2026-12-09">Link to this entry ↗</a></p>
 <h2>ESP32 and TB6612FNG bench check</h2>
 <ul class="engineering-points">
-<li>I checked all nine connections with power off.</li>
-<li>The green <code>D27 → PWMA</code> jumper failed continuity; the brown replacement passed.</li>
-<li>Driver logic measured <strong>3.25–3.26 V</strong> on USB.</li>
-<li>The first Arduino upload stalled at <code>Connecting…</code>. I held <code>BOOT</code> on the retry and Arduino IDE verified the write.</li>
-<li>The serial reply was unreadable, so I measured <code>STBY</code> directly: <strong>3.24–3.25 V</strong> after <code>h</code>, and <strong>0.00 V</strong> after <code>l</code>.</li>
-<li>That checked the standby signal; the PWM waveform wasn’t tested.</li>
+<li>I checked all nine connections with the power off.</li>
+<li>The green <code>D27 → PWMA</code> jumper failed the continuity check. The brown replacement passed.</li>
+<li>The driver logic measured <strong>3.25–3.26 V</strong> on USB.</li>
+<li>The first Arduino upload stopped at <code>Connecting…</code>. I held <code>BOOT</code> on the next try, and Arduino IDE verified the write.</li>
+<li>The serial reply was unreadable, so I measured <code>STBY</code> directly. It was <strong>3.24–3.25 V</strong> after <code>h</code> and <strong>0.00 V</strong> after <code>l</code>.</li>
+<li>This checked the standby signal.</li>
 </ul>
 <h2>Upper-to-lower deck dry fit</h2>
 <ul class="engineering-points">
-<li>I reused the breadboard layout from <a href="#build-2026-12-08">Entry 005</a>.</li>
-<li>I started with male-to-male jumpers, then noticed the driver needed female ends.</li>
+<li>I used the breadboard layout from <a href="#build-2026-12-08">Entry 005</a> again.</li>
+<li>I started with male-to-male jumpers, and then saw that the driver needed female ends.</li>
 <li>One male-to-female jumper reached with the driver loose on the lower deck.</li>
-<li>The upper-deck marks were trial positions for the breadboard, ultrasonic sensor and ToF pan-tilt mount.</li>
-<li>One jumper fitting didn’t tell me whether the full bundle would clear.</li>
+<li>I marked trial positions on the upper deck for the breadboard, the ultrasonic sensor and the ToF pan-tilt mount.</li>
+
 </ul>
 <h2>Build photos</h2>
 <div class="evidence-gallery">
@@ -510,39 +513,37 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/006-lower-deck-dry-fit.webp"><img alt="Motor driver resting on the lower deck beneath the upper deck" decoding="async" height="980" loading="lazy" src="../assets/media/physical-robot/006-lower-deck-dry-fit.webp" width="1600"/></a><figcaption>I set the driver on the lower deck without fastening or gluing it. The green wheels were temporary clearance wheels.</figcaption></figure>
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/006-driver-jumper-detail.webp"><img alt="Brown male-to-female jumper seated on the motor-driver header" decoding="async" height="957" loading="lazy" src="../assets/media/physical-robot/006-driver-jumper-detail.webp" width="1500"/></a><figcaption>One jumper reached at the current deck spacing. The green wheels were temporary clearance wheels.</figcaption></figure>
 </div>
-<h2>Where I stopped</h2>
-<p>I picked a position for the MPU-6050. I had only checked clearance for one jumper, not the full bundle.</p>
+<h2>Next</h2>
+<ul class="engineering-points">
+<li>I picked a position for the MPU-6050.</li>
+<li>I will check the clearance with all the jumpers fitted.</li>
+</ul>
 </div>
 </details>
 <details class="robot-journal-entry" id="build-2026-12-08">
 <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-12-08">7–8 DECEMBER 2026</time> · ENTRY 005</span><strong>Fuse rating mismatch, chassis dry fit, and sensor header soldering</strong><span class="robot-journal-subtitle">Unpowered chassis checks and sensor header continuity</span></span><span aria-hidden="true" class="robot-journal-chevron"></span></summary>
 <div class="robot-journal-content">
 <p class="robot-journal-note">Motor power remained disconnected. <a href="#build-2026-12-08">Link to this entry ↗</a></p>
-<h2>Why the motor test stopped</h2>
+<h2>Fuse and holder</h2>
 <ul class="engineering-points">
-<li>I had checked continuity but hadn’t compared the ratings: the <strong>6 A fuse</strong> exceeded the holder’s <strong>3–5 A</strong> range.</li>
-<li>I left motor power disconnected.</li>
-<li>The meter had confirmed a path, not a compatible fuse and holder. I kept the power test on hold while checking the parts.</li>
+<li>I checked continuity first and compared the ratings after that. The <strong>6 A fuse</strong> was above the holder’s <strong>3–5 A</strong> range.</li>
+<li>I left the motor power disconnected.</li>
+<li>I stopped the power test while I checked the parts.</li>
 </ul>
-<h2>What fit on the chassis</h2>
+<h2>Chassis dry fit</h2>
 <ul class="engineering-points">
-<li>The IMU holes didn’t line up near the centre, so I tried it nearer a motor.</li>
-<li>One female jumper still cleared the upper deck with the IMU on <strong>6 mm spacers</strong>.</li>
-<li>The fit was temporary.</li>
+<li>The IMU holes did not line up near the centre, so I tried it closer to a motor.</li>
+<li>With the IMU on <strong>6 mm spacers</strong>, one female jumper still fitted under the upper deck.</li>
+<li>This was a temporary fit.</li>
 <li>I moved the driver forward to leave room for the encoder plugs.</li>
-<li>I kept the large E-stop unmounted because it competed with the planned ToF bracket for space.</li>
-<li>The battery stayed disconnected on the lower deck.</li>
+<li>I did not mount the large E-stop yet, because it needed the same space as the planned ToF bracket.</li>
+<li>The battery stayed on the lower deck, disconnected.</li>
 </ul>
-<h2>What the meter confirmed</h2>
+<h2>Sensor headers</h2>
 <ul class="engineering-points">
 <li>I used a breadboard to hold the sensor headers straight while soldering.</li>
-<li>The four main pins on each sensor showed continuity to their pads, including the MPU-6050 VCC pin on recheck.</li>
-<li>Neither sensor was powered.</li>
-</ul>
-<h2>Next checks</h2>
-<ul class="engineering-points">
-<li>The E-stop mounting position and ToF pan-tilt fit are still open.</li>
-<li>Before the first powered motor test, I’ll verify the fuse, holder and switch ratings and finish the motor power path.</li>
+<li>The four main pins on each sensor had continuity to their pads. I checked the MPU-6050 VCC pin a second time.</li>
+<li>I did this without powering the sensors.</li>
 </ul>
 <h2>Build photos</h2>
 <div class="evidence-gallery">
@@ -553,6 +554,11 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/005-mpu-solder.webp"><img alt="Close-up of soldered MPU-6050 header joints." decoding="async" height="788" loading="lazy" src="../assets/media/physical-robot/005-mpu-solder.webp" width="1400"/></a><figcaption>MPU-6050 header after bench soldering.</figcaption></figure>
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/005-vl53-solder.webp"><img alt="Close-up of soldered VL53LDK header joints." decoding="async" height="788" loading="lazy" src="../assets/media/physical-robot/005-vl53-solder.webp" width="1400"/></a><figcaption>VL53LDK headers after bench soldering.</figcaption></figure>
 </div>
+<h2>Next</h2>
+<ul class="engineering-points">
+<li>I will decide the E-stop position and check the ToF pan-tilt fit.</li>
+<li>Before the first powered motor test, I will check the fuse, holder and switch ratings and finish the motor power wiring.</li>
+</ul>
 </div>
 </details>
 <details class="robot-journal-entry" id="build-2026-12-06">
@@ -561,13 +567,13 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <p class="robot-journal-note">The motors were not connected for these checks. <a href="#build-2026-12-06">Link to this entry ↗</a></p>
 <h2>Buck converters and E-stop</h2>
 <ul class="engineering-points">
-<li>I soldered the four Buck B leads. With no loads attached, Buck A read <strong>5.02 V</strong> and Buck B read <strong>6.01–6.02 V</strong>.</li>
-<li>I fitted 20 AWG leads to the E-stop’s normally closed contact. I hadn’t tested whether it could cut power under load.</li>
+<li>I soldered the four Buck B wires. With no load, Buck A read <strong>5.02 V</strong> and Buck B read <strong>6.01–6.02 V</strong>.</li>
+<li>I fitted 20 AWG wires to the normally closed contact of the E-stop.</li>
 </ul>
 <h2>TB6612FNG header soldering and logic check</h2>
 <ul class="engineering-points">
-<li>I used one of the two 400-point breadboards to hold the driver headers straight while soldering, then checked the bench connections with the meter.</li>
-<li>I powered the ESP32 over USB and kept <code>VM</code> disconnected so I could check the logic supply without energising the motors.</li>
+<li>I used one of the two 400-point breadboards to hold the driver headers straight while soldering. Then I checked the connections with the meter.</li>
+<li>I powered the ESP32 from USB and kept <code>VM</code> disconnected, so I could check the logic supply without powering the motors.</li>
 <li>The driver measured <strong>3.26 V</strong> across <code>VCC</code> and <code>GND</code>.</li>
 </ul>
 <h2>Build photos</h2>
@@ -577,10 +583,10 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/tb6612fng-soldered-headers.webp"><img alt="Close-up of the soldered TB6612FNG header pins supported by a breadboard." decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/tb6612fng-soldered-headers.webp" width="1200"/></a><figcaption>The breadboard held the header pins in place while I soldered them.</figcaption></figure>
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/tb6612fng-logic-voltage.webp"><img alt="Multimeter reading 3.26 V beside the ESP32 and TB6612FNG breadboard setup." decoding="async" height="1200" loading="lazy" src="../assets/media/physical-robot/tb6612fng-logic-voltage.webp" width="900"/></a><figcaption>The meter read 3.26 V across the driver’s VCC and GND.</figcaption></figure>
 </div>
-<h2>Where I stopped</h2>
+<h2>Next</h2>
 <ul class="engineering-points">
-<li>The rocker is still out of the circuit.</li>
-<li>I need to verify the DC switch ratings and finish the motor power wiring before testing motor response and the E-stop cut-off.</li>
+<li>The rocker is not in the circuit yet.</li>
+<li>I will check the DC ratings of the switches and finish the motor power wiring. Then I will test the motors and the E-stop cut-off.</li>
 </ul>
 </div>
 </details>
@@ -590,24 +596,24 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <p class="robot-journal-note">All checks in this entry were done with the power disconnected. <a href="#build-2026-12-05">Link to this entry ↗</a></p>
 <h2>3 December: wiring layout and continuity checks</h2>
 <ul class="engineering-points">
-<li>With the battery disconnected, I checked continuity through the fuse and tested the rocker and normally closed E-stop in both positions.</li>
-<li>The switch readings didn’t establish their DC ratings.</li>
-<li>One wire slipped out of a lever connector during a light pull. I removed the temporary connection and left the harness unpowered.</li>
+<li>With the battery disconnected, I checked continuity through the fuse. I tested the rocker and the normally closed E-stop in both positions.</li>
+<li>These readings do not show the DC ratings of the switches.</li>
+<li>One wire came out of a lever connector during a light pull. I removed that temporary connection and left the wiring unpowered.</li>
 </ul>
 <h2>4 December: adapter and fuse</h2>
 <ul class="engineering-points">
-<li>I reconnected the adapter with the positive lead routed through the fuse and the negative lead on a separate ground block.</li>
-<li>Both leads held on the repeat pull check.</li>
+<li>I connected the adapter again, with the positive wire through the fuse and the negative wire on a separate ground block.</li>
+<li>Both wires held on the second pull test.</li>
 <li>The meter showed a path from the centre contact through the fuse, and no continuity to the outer contact.</li>
-<li>I needed both checks: the pull test caught a loose wire that an electrical check alone could miss.</li>
-<li>The rocker stayed out while its DC rating was unconfirmed.</li>
+<li>I needed both checks, because the pull test found a loose wire that the meter alone could miss.</li>
+<li>I kept the rocker out because I had not confirmed its DC rating.</li>
 </ul>
 <h2>5 December: Buck A soldering</h2>
 <ul class="engineering-points">
-<li>I soldered four leads to the LM2596 and checked for continuity across each disconnected input and output pair. The meter stayed silent.</li>
-<li>I labelled it <code>A5V</code> for the ESP32 rail.</li>
-<li>That was the target, not a reading.</li>
-<li>I reserved the other converter for the 6 V motor rail.</li>
+<li>I soldered four wires to the LM2596 and checked continuity across the input pair and the output pair. The meter stayed silent.</li>
+<li>I labelled it <code>A5V</code> for the 5 V supply of the ESP32.</li>
+
+<li>I kept the other converter for the 6 V motor supply.</li>
 </ul>
 <h2>Build photos</h2>
 <div class="evidence-gallery">
@@ -616,11 +622,11 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/buck-a-soldered.webp"><img alt="LM2596 buck converter with red and black leads soldered to both ends." decoding="async" height="1400" loading="lazy" src="../assets/media/physical-robot/buck-a-soldered.webp" width="1050"/></a><figcaption>Buck A after soldering all four leads.</figcaption></figure>
 <figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/buck-a-label.webp"><img alt="Handwritten A5V label on the output cable of the LM2596 converter." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/buck-a-label.webp" width="1400"/></a><figcaption>The A5V label records the intended ESP32 supply voltage.</figcaption></figure>
 </div>
-<h2>Where I stopped</h2>
+<h2>Next</h2>
 <ul class="engineering-points">
-<li>The rocker is still disconnected, and the Buck A output connection to the distribution block is still pending.</li>
-<li>Before connecting the ESP32 or motor driver, I’ll verify the power path, then measure each regulator’s output voltage and polarity.</li>
-<li>The first motor test is still ahead.</li>
+<li>I will connect the Buck A output to the distribution block. The rocker is still disconnected.</li>
+<li>Before connecting the ESP32 or the motor driver, I will check the power path, and then measure the output voltage and polarity of each regulator.</li>
+<li>After that, I will do the first motor test.</li>
 </ul>
 </div>
 </details>
@@ -629,24 +635,24 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <div class="robot-journal-content"><p class="robot-journal-note">Mechanical assembly and individual bench checks. <a href="#build-2026-11-28">Link to this entry ↗</a></p><h2>Mechanical assembly</h2>
 <ul class="engineering-points">
 <li>I mounted both N20 motors on brackets.</li>
-<li>The caster holes didn’t line up, so I glued the original 3PI caster in place for the clearance trial only.</li>
-<li>The 34 mm wheels left the motor side low, and a taller caster made the tilt worse.</li>
-<li>The original caster and temporary 46 mm wheels gave about <strong>12 mm of static clearance</strong>.</li>
-<li>Their hubs didn’t fit the N20 shafts, so I ordered compatible 43 mm and 44 mm wheels.</li>
+<li>The caster holes did not line up, so I glued the original 3PI caster in place for the clearance trial only.</li>
+<li>With the 34 mm wheels, the motor side was low. A taller caster made the tilt worse.</li>
+<li>With the original caster and temporary 46 mm wheels, the static clearance was about <strong>12 mm</strong>.</li>
+<li>The hubs of the 46 mm wheels did not fit the N20 shafts, so I ordered 43 mm and 44 mm wheels that fit.</li>
 </ul>
 <h2>Wheel size and clearance</h2>
 <ul class="engineering-points">
-<li>Moving from 34 mm to 46 mm wheels raises the axle by 6 mm with the same mounting geometry.</li>
-<li>The 12 mm figure was measured with the temporary wheels, not the replacements.</li>
+<li>With the same mounting, changing from 34 mm to 46 mm wheels raises the axle by 6 mm.</li>
+<li>I measured the 12 mm with the temporary wheels.</li>
 </ul>
 <h2>Electrical checks</h2>
 <ul class="engineering-points">
 <li>The battery read <strong>7.30 V</strong>, but the original female connector gave a lower reading.</li>
-<li>I traced the problem to that connector; its replacement read 7.30 V at the output.</li>
-<li>That check didn’t establish its current rating.</li>
-<li>Both motor windings measured <strong>14.0 Ω</strong>. I started checking the LM2596 converters; regulated outputs, powered motors and encoder feedback were still untested.</li>
+<li>I found that the problem was in that connector. The new connector read 7.30 V at the output.</li>
+<li>I will check the current rating of the connector.</li>
+<li>Both motor windings measured <strong>14.0 Ω</strong>. I started checking the LM2596 converters.</li>
 </ul>
-<h2>Build photos</h2><div class="evidence-gallery"><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/wheel-comparison.webp"><img alt="Original 34 mm N20 wheel (white) beside the larger 46 mm trial wheel (green)." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/wheel-comparison.webp" width="1400"/></a><figcaption>Original 34 mm N20 wheel (white) beside the larger 46 mm trial wheel (green).</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/caster-underside.webp"><img alt="Underside of the chassis showing the glued 3PI ball caster and the temporary larger wheels." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/caster-underside.webp" width="1400"/></a><figcaption>Underside of the chassis showing the glued 3PI ball caster and the temporary larger wheels.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/trial-drivetrain.webp"><img alt="Both N20 motors mounted in their screw-fastened brackets during the larger-wheel trial." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/trial-drivetrain.webp" width="1400"/></a><figcaption>Both N20 motors mounted in their screw-fastened brackets during the larger-wheel trial.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/trial-clearance.webp"><img alt="Ruler-based clearance check with the temporarily attached 46 mm wheels and existing 3PI caster." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/trial-clearance.webp" width="1400"/></a><figcaption>Ruler-based clearance check with the temporarily attached 46 mm wheels and existing 3PI caster.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/encoder-mount.webp"><img alt="N20 encoder and motor bracket mounted on the chassis." decoding="async" height="1352" loading="lazy" src="../assets/media/physical-robot/2026-11-28/encoder-mount.webp" width="922"/></a><figcaption>N20 encoder and motor bracket mounted on the chassis.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/encoder-pin-labels.webp"><img alt="Motor and encoder connector labels: M1, GND, C1, C2, VCC and M2." decoding="async" height="1014" loading="lazy" src="../assets/media/physical-robot/2026-11-28/encoder-pin-labels.webp" width="1229"/></a><figcaption>Motor and encoder connector labels: M1, GND, C1, C2, VCC and M2.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/battery-voltage.webp"><img alt="7.30 V reading at the battery output." decoding="async" height="1400" loading="lazy" src="../assets/media/physical-robot/2026-11-28/battery-voltage.webp" width="1029"/></a><figcaption>7.30 V reading at the battery output.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/faulty-connector.webp"><img alt="Low voltage reading during the connector fault investigation." decoding="async" height="1400" loading="lazy" src="../assets/media/physical-robot/2026-11-28/faulty-connector.webp" width="1050"/></a><figcaption>Low voltage reading during the connector fault investigation.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/regulator-probes.webp"><img alt="Multimeter probes on an LM2596 converter during bench checks." decoding="async" height="968" loading="lazy" src="../assets/media/physical-robot/2026-11-28/regulator-probes.webp" width="1029"/></a><figcaption>LM2596 bench check. The regulated output had not yet been verified.</figcaption></figure></div><h2>Next steps</h2><ul class="engineering-points"><li>Fit compatible wheels, check the caster attachment and measure ground clearance.</li><li>Verify the power path and regulator outputs before connecting the electronics.</li><li>Test motor rotation and encoder feedback individually.</li></ul></div></details>
+<h2>Build photos</h2><div class="evidence-gallery"><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/wheel-comparison.webp"><img alt="Original 34 mm N20 wheel (white) beside the larger 46 mm trial wheel (green)." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/wheel-comparison.webp" width="1400"/></a><figcaption>Original 34 mm N20 wheel (white) beside the larger 46 mm trial wheel (green).</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/caster-underside.webp"><img alt="Underside of the chassis showing the glued 3PI ball caster and the temporary larger wheels." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/caster-underside.webp" width="1400"/></a><figcaption>Underside of the chassis showing the glued 3PI ball caster and the temporary larger wheels.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/trial-drivetrain.webp"><img alt="Both N20 motors mounted in their screw-fastened brackets during the larger-wheel trial." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/trial-drivetrain.webp" width="1400"/></a><figcaption>Both N20 motors mounted in their screw-fastened brackets during the larger-wheel trial.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/trial-clearance.webp"><img alt="Ruler-based clearance check with the temporarily attached 46 mm wheels and existing 3PI caster." decoding="async" height="1050" loading="lazy" src="../assets/media/physical-robot/2026-11-28/trial-clearance.webp" width="1400"/></a><figcaption>Ruler-based clearance check with the temporarily attached 46 mm wheels and existing 3PI caster.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/encoder-mount.webp"><img alt="N20 encoder and motor bracket mounted on the chassis." decoding="async" height="1352" loading="lazy" src="../assets/media/physical-robot/2026-11-28/encoder-mount.webp" width="922"/></a><figcaption>N20 encoder and motor bracket mounted on the chassis.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/encoder-pin-labels.webp"><img alt="Motor and encoder connector labels: M1, GND, C1, C2, VCC and M2." decoding="async" height="1014" loading="lazy" src="../assets/media/physical-robot/2026-11-28/encoder-pin-labels.webp" width="1229"/></a><figcaption>Motor and encoder connector labels: M1, GND, C1, C2, VCC and M2.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/battery-voltage.webp"><img alt="7.30 V reading at the battery output." decoding="async" height="1400" loading="lazy" src="../assets/media/physical-robot/2026-11-28/battery-voltage.webp" width="1029"/></a><figcaption>7.30 V reading at the battery output.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/faulty-connector.webp"><img alt="Low voltage reading during the connector fault investigation." decoding="async" height="1400" loading="lazy" src="../assets/media/physical-robot/2026-11-28/faulty-connector.webp" width="1050"/></a><figcaption>Low voltage reading during the connector fault investigation.</figcaption></figure><figure class="detail-figure"><a aria-label="Enlarge photograph" class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-28/regulator-probes.webp"><img alt="Multimeter probes on an LM2596 converter during bench checks." decoding="async" height="968" loading="lazy" src="../assets/media/physical-robot/2026-11-28/regulator-probes.webp" width="1029"/></a><figcaption>LM2596 bench check. The regulated output had not yet been verified.</figcaption></figure></div><h2>Next</h2><ul class="engineering-points"><li>I will fit the compatible wheels, check how the caster is fixed and measure the ground clearance.</li><li>I will check the power path and the regulator outputs before connecting the electronics.</li><li>I will test motor rotation and encoder feedback one motor at a time.</li></ul></div></details>
 <details class="robot-journal-entry" id="build-2026-11-dry-fit">
   <summary><span class="robot-journal-summary"><span class="paper-index"><time datetime="2026-11-24">24 NOVEMBER 2026</time> · ENTRY 001</span><strong>Chassis dry-fit &amp; first micro-ROS check</strong><span class="robot-journal-subtitle">Initial mechanical checks, mounting constraints, hardware plan and build photos</span></span><span class="robot-journal-chevron" aria-hidden="true"></span></summary>
   <div class="robot-journal-content">
@@ -654,18 +660,18 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 
 <span class="eyebrow" id="build-2026-11">BUILD JOURNAL · 24 NOVEMBER 2026</span>
 <h2>Overview</h2>
-<p>I started by dry-fitting the chassis and testing the ESP32 serial link separately.</p>
+<p>I started by fitting the chassis parts without fixing them, and tested the ESP32 serial link separately.</p>
 <ul class="engineering-points">
 <li>ROS 2 Jazzy received messages from a standalone ESP32 micro-ROS publisher over serial.</li>
-<li>I tested the link before connecting the drivetrain so I could check communication on its own.</li>
+<li>I tested this link before connecting the motors and wheels, so that I could check the communication on its own.</li>
 </ul>
-<h2>What I have checked so far</h2>
+<h2>Chassis dry fit</h2>
 <ul class="engineering-points">
-<li>I dry-fitted the motor brackets and wheels, then stacked the decks to check clearance before fixing any components.</li>
-<li>The caster holes didn’t line up. I left it unmounted rather than force the fit.</li>
+<li>I fitted the motor brackets and wheels, and then stacked the decks to check the clearance before fixing any parts.</li>
+<li>The caster holes did not line up, so I did not force it and left it unmounted.</li>
 </ul>
-<h2 id="build-photos">Photos from the actual build</h2>
-<p>Photos from the first dry-fit session.</p>
+<h2 id="build-photos">Build photos</h2>
+<p>These photos are from the first dry fit.</p>
 <div class="evidence-gallery"><figure class="detail-figure"><a aria-label="Enlarge image: Blue and yellow acrylic robot chassis plates placed side by side." class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/chassis-plates.webp"><img alt="Blue and yellow acrylic robot chassis plates placed side by side." decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/chassis-plates.webp" width="1200"/></a><figcaption>The actual blue and yellow acrylic chassis plates before assembly.</figcaption></figure>
 <figure class="detail-figure"><a aria-label="Enlarge image: Top view of a chassis plate with motors and wheels placed for a preliminary fit check." class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/dry-fit-overview.webp"><img alt="Top view of a chassis plate with motors and wheels placed for a preliminary fit check." decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/dry-fit-overview.webp" width="1200"/></a><figcaption>Early mechanical dry-fit of the wheels and components on a chassis plate. Positions are provisional.</figcaption></figure>
 <figure class="detail-figure"><a aria-label="Enlarge image: Side view of two stacked acrylic chassis plates being held up during clearance inspection." class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/stacked-chassis-clearance.webp"><img alt="Side view of two stacked acrylic chassis plates being held up during clearance inspection." decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/stacked-chassis-clearance.webp" width="1200"/></a><figcaption>Side view of the two-plate dry-fit, used to inspect deck spacing and ground clearance.</figcaption></figure>
@@ -673,22 +679,17 @@ Your browser does not support embedded video. <a href="../assets/media/physical-
 <figure class="detail-figure"><a aria-label="Enlarge image: Close-up of N20 motor bracket and wheel positioned by chassis mounting holes." class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/motor-bracket-detail.webp"><img alt="Close-up of N20 motor bracket and wheel positioned by chassis mounting holes." decoding="async" height="900" loading="lazy" src="../assets/media/physical-robot/motor-bracket-detail.webp" width="1200"/></a><figcaption>Closer look at the wheel and bracket fit. Final mounting alignment is still being resolved.</figcaption></figure></div>
 <div class="evidence-gallery" id="additional-24-nov-photos"><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/initial-base.webp" aria-label="Enlarge photograph"><img src="../assets/media/physical-robot/2026-11-24/initial-base.webp" alt="Initial fit of the blue chassis plate, motors, wheels and standoffs." width="1400" height="588" loading="lazy" decoding="async"></a><figcaption>Initial fit of the blue chassis plate, motors, wheels and standoffs.</figcaption></figure><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/initial-side.webp" aria-label="Enlarge photograph"><img src="../assets/media/physical-robot/2026-11-24/initial-side.webp" alt="Side view showing the uneven clearance during the initial fit." width="1400" height="504" loading="lazy" decoding="async"></a><figcaption>Side view showing the uneven clearance during the initial fit.</figcaption></figure><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/caster-fit.webp" aria-label="Enlarge photograph"><img src="../assets/media/physical-robot/2026-11-24/caster-fit.webp" alt="Close-up of the ball caster beneath the chassis during a fit check." width="1400" height="704" loading="lazy" decoding="async"></a><figcaption>Close-up of the ball caster beneath the chassis during a fit check.</figcaption></figure><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/deck-clearance.webp" aria-label="Enlarge photograph"><img src="../assets/media/physical-robot/2026-11-24/deck-clearance.webp" alt="Side clearance with the battery temporarily positioned between the decks." width="1400" height="788" loading="lazy" decoding="async"></a><figcaption>Side clearance with the battery temporarily positioned between the decks.</figcaption></figure></div><h2>Hardware and system plan</h2>
 <ul class="engineering-points">
-<li>I plan to keep the battery and drivetrain low, with the controller and sensors above.</li>
-<li>The dry fit left cable routes and switch access open.</li>
+<li>I plan to keep the battery, motors and wheels low, with the controller and sensors above.</li>
+<li>I will decide the cable routes and the switch position.</li>
 <li>The hardware plan uses an ESP32-WROOM-32, two N20 encoder motors and a TB6612FNG.</li>
-<li>Planned sensors include an MPU-6050, front ToF and rear ultrasonic ranging.</li>
-<li>Power comes from a 2S pack through two LM2596 regulators, with a fuse, main switch and E-stop in the power plan.</li>
-</ul>
-<h2>Engineering decisions in progress</h2>
-<ul class="engineering-points">
-<li>Before mounting the parts, check wheel contact, clearance under the chassis and how the battery affects balance.</li>
-<li>Before connecting loads or GPIO, verify the rails, encoder and sensor logic levels, and how the fuse and E-stop behave.</li>
+<li>I plan to use an MPU-6050, a front ToF sensor and a rear ultrasonic sensor.</li>
+<li>The power plan has a 2S battery pack, two LM2596 regulators, a fuse, a main switch and an E-stop.</li>
 </ul>
 <h2>Intended system architecture</h2>
 <ul class="engineering-points">
-<li>I plan to use the ESP32 for motor and sensor I/O and the ROS 2 Jazzy host for odometry, diagnostics and navigation.</li>
-<li>That lets me test the hardware before bringing up the ROS 2 stack.</li>
-<li>Cloud telemetry comes later.</li>
+<li>I plan to use the ESP32 for the motors and sensors, and the ROS 2 Jazzy host for odometry, diagnostics and navigation.</li>
+<li>This way, I can test the hardware before starting the ROS 2 stack.</li>
+<li>I will add cloud telemetry later.</li>
 </ul>
 <div class="detail-figure" style="padding:1.2rem;border:1px solid var(--line);border-radius:10px">
 <p style="font-weight:700;margin-bottom:.65rem">Planned integration path</p>
@@ -708,6 +709,11 @@ Planned cloud telemetry from Anilo</pre>
 <p>This list gives quantities for one robot, not everything I bought.</p>
 <p><a class="button button--amber" href="../assets/docs/Anilo_Component_Inventory.pdf" rel="noopener" target="_blank">View component inventory (PDF) ↗</a></p>
   <h2>Additional clearance photos</h2><div class="evidence-gallery"><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/side-profile-mat.webp" aria-label="Enlarge image: Side view of the base with the original wheels and caster during the clearance check."><img src="../assets/media/physical-robot/2026-11-24/side-profile-mat.webp" alt="Side view of the base with the original wheels and caster during the clearance check." width="1200" height="441" loading="lazy" decoding="async"/></a><figcaption>Side view of the base with the original wheels and caster during the clearance check.</figcaption></figure><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/overview-clearance.webp" aria-label="Enlarge image: Early chassis layout with the two motor assemblies and deck standoffs."><img src="../assets/media/physical-robot/2026-11-24/overview-clearance.webp" alt="Early chassis layout with the two motor assemblies and deck standoffs." width="1200" height="432" loading="lazy" decoding="async"/></a><figcaption>Early chassis layout with the two motor assemblies and deck standoffs.</figcaption></figure><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/wheel-side-ruler.webp" aria-label="Enlarge image: Ruler used to inspect the wheel-side geometry."><img src="../assets/media/physical-robot/2026-11-24/wheel-side-ruler.webp" alt="Ruler used to inspect the wheel-side geometry." width="945" height="983" loading="lazy" decoding="async"/></a><figcaption>Ruler used to inspect the wheel-side geometry.</figcaption></figure><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/caster-front-load.webp" aria-label="Enlarge image: Existing ball caster with the battery placed on the base for a fit check."><img src="../assets/media/physical-robot/2026-11-24/caster-front-load.webp" alt="Existing ball caster with the battery placed on the base for a fit check." width="1200" height="540" loading="lazy" decoding="async"/></a><figcaption>Existing ball caster with the battery placed on the base for a fit check.</figcaption></figure><figure class="detail-figure"><a class="media-zoom" data-lightbox="" href="../assets/media/physical-robot/2026-11-24/battery-underbody.webp" aria-label="Enlarge image: Battery and upper deck during the early layout check."><img src="../assets/media/physical-robot/2026-11-24/battery-underbody.webp" alt="Battery and upper deck during the early layout check." width="1200" height="576" loading="lazy" decoding="async"/></a><figcaption>Battery and upper deck during the early layout check.</figcaption></figure></div>
+<h2>Next</h2>
+<ul class="engineering-points">
+<li>Before mounting the parts, I will check the wheel contact, the clearance under the chassis and how the battery affects balance.</li>
+<li>Before connecting any load or GPIO, I will check the power rails, the logic levels of the encoders and sensors, and how the fuse and E-stop work.</li>
+</ul>
 </div>
 </details>
 <!-- END ROBOT JOURNAL ENTRIES -->
